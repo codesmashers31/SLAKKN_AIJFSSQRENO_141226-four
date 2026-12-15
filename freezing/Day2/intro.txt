@@ -1,0 +1,8 @@
+1. what is website - what is webapge?
+2. what is url - what is http & https?
+3. what is DNS - what is Hosting?
+4. list out the browsers you know?
+5. what is markup language ? what is Programming Language?
+6. what is tcp/ip & what is Arpha Net?
+7. what is complier ? what is Tresfiler?
+8. what is html? what is info? 
