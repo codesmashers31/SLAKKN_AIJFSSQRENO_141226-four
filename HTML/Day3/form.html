@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Form Datas</title>
+</head>
+<body>
+    <form>
+  <table cellpadding="8">
+    <tr>
+      <td><label for="fullname">Enter Your Full Name:*</label></td>
+      <td><input type="text" id="fullname" placeholder="Enter the Name" minlength="10" maxlength="10" required /></td>
+    </tr>
+    <tr>
+      <td><label for="phone">Phone Number:</label></td>
+      <td><input type="tel" id="phone" /></td>
+    </tr>
+    <tr>
+      <td><label for="age">Number:</label></td>
+      <td><input type="number" id="age" /></td>
+    </tr>
+    <tr>
+      <td><label for="dt">Date &amp; Time:</label></td>
+      <td><input type="datetime-local" id="dt" /></td>
+    </tr>
+    <tr>
+      <td><label for="dob">Date:</label></td>
+      <td><input type="date" id="dob" /></td>
+    </tr>
+    <tr>
+      <td><label for="resume">Upload File:</label></td>
+      <td><input type="file" id="resume" /></td>
+    </tr>
+    <tr>
+      <td><label for="email">Email:</label></td>
+      <td><input type="email" id="email" /></td>
+    </tr>
+    <tr>
+      <td><label for="pwd">Password:</label></td>
+      <td><input type="password" id="pwd" /></td>
+    </tr>
+    <tr>
+      <td><label>Skills:</label></td>
+      <td>
+        <input type="checkbox" name="skills" value="html" /> HTML
+        <input type="checkbox" name="skills" value="css" /> CSS
+        <input type="checkbox" name="skills" value="java" /> JAVA
+        <input type="checkbox" name="skills" value="dotnet" /> DOTNET
+      </td>
+    </tr>
+    <tr>
+      <td><label>Gender:</label></td>
+      <td>
+        <input type="radio" name="gender" value="male" /> Male
+        <input type="radio" name="gender" value="female" /> Female
+      </td>
+    </tr>
+    <tr>
+      <td><label for="course">Select Course:</label></td>
+      <td>
+        <select id="course">
+          <option value="" disabled selected>Select One...</option>
+          <option value="html">HTML</option>
+          <option value="css">CSS</option>
+          <option value="js">JS</option>
+          <option value="4">JAVA</option>
+        </select>
+      </td>
+    </tr>
+    <tr>
+      <td><label for="notes">Notes:</label></td>
+      <td><textarea id="notes" placeholder="Notes"></textarea></td>
+    </tr>
+    <tr>
+      <td colspan="2" align="center">
+        <input type="submit" value="Register" />
+        <input type="reset" value="Reset" />
+      </td>
+    </tr>
+  </table>
+</form>
+
+
+</body>
+</html>
