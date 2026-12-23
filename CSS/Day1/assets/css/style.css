@@ -1,0 +1,79 @@
+ *{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+
+        /* div {
+
+            background-color: brown;
+            padding: 10px;
+
+        }
+
+        h1 {
+            background-color: beige;
+        }
+
+
+        .box{
+            background-color: aqua;
+        }
+
+        #boxsingle {
+            background-color: chartreuse;
+        }
+
+
+        h3,p {
+            background-color: beige;
+        }
+
+
+
+        .list  li {
+            background-color: black;
+
+            color: white;
+
+            padding: 10px;
+        }
+
+       .list > li {
+        background-color: blue;
+       }
+
+
+
+
+       .boxone .boxtwo {
+        background-color: blueviolet;
+       }
+
+
+        .boxone > .boxtwo {
+        background-color: rgb(9, 0, 18);
+        color: white;
+       } */
+
+
+       /* .box > .box2 > a {
+
+        text-decoration: none;
+        color: black;
+
+       } */
+
+
+
+      .boxmain{
+        background-color: antiquewhite;
+        color: black;
+        width: 100px;
+        height: 100px;
+        padding: 20px;
+        border: 1px solid blue;
+        margin: 10px;
+
+      }
