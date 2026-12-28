@@ -1,0 +1,54 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+
+    
+}
+
+a {
+    text-decoration: none;
+    color: black;
+}
+
+
+.box{
+    background-color: blue;
+    padding: 10px;
+    display: flex;
+    height: 100vh;
+    gap: 10px;
+    justify-content: space-evenly;
+    align-items: center;
+}
+
+.boxchild{
+    width: 200px;
+    padding: 20px;
+    height: 300px;
+    background-color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 20px;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.btn{
+    background-color: rgb(246, 208, 57);
+    border: none;
+    padding: 5px;
+    border-radius: 10px;
+    width: 100px;
+    transition: all 2s ease-in;
+}
+
+.btn:hover{
+   background-color: rgb(8, 8, 8);
+   cursor: pointer;
+}
