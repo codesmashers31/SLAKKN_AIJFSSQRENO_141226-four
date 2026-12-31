@@ -1,0 +1,313 @@
+@import "tailwindcss";
+
+@theme {
+  /* Typography — Google Fonts */
+  --font-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Neutral Editorial Palette (WCAG AA/AAA verified pairings) */
+  --color-canvas: #f8fafc;
+  --color-surface: #ffffff;
+  --color-surface-subtle: #f1f5f9;
+  --color-line: #e2e8f0;
+  --color-line-strong: #cbd5e1;
+
+  --color-ink: #0f172a;
+  --color-ink-secondary: #334155;
+  --color-ink-muted: #475569;
+
+  /* Primary Brand Accent — Engineering Cobalt (Google-inspired) */
+  --color-brand-50: #eff6ff;
+  --color-brand-100: #dbeafe;
+  --color-brand-200: #bfdbfe;
+  --color-brand-300: #93c5fd;
+  --color-brand-600: #1a56db;
+  --color-brand-700: #1e429f;
+  --color-brand-800: #1e3a8a;
+
+  /* Secondary Semantic Accent — Precision Teal (Adjacent & Edge Tech) */
+  --color-teal-50: #f0fdfa;
+  --color-teal-100: #ccfbf1;
+  --color-teal-200: #99f6e4;
+  --color-teal-700: #0f766e;
+  --color-teal-800: #115e59;
+
+  /* Dark Editorial Contrast Band (Theoretical Milestones & Footer) */
+  --color-night-950: #0b1120;
+  --color-night-900: #0f172a;
+  --color-night-800: #162033;
+  --color-night-700: #273549;
+  --color-night-600: #334155;
+
+  /* Soft Architectural Shadows */
+  --shadow-card: 0 1px 2px 0 rgb(15 23 42 / 0.04), 0 1px 3px 0 rgb(15 23 42 / 0.03);
+  --shadow-elevated: 0 8px 24px -6px rgb(15 23 42 / 0.08), 0 2px 6px -2px rgb(15 23 42 / 0.04);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+    overflow-x: clip;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    overflow-x: clip;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    color: var(--color-ink);
+  }
+
+  ::selection {
+    background-color: var(--color-brand-100);
+    color: var(--color-brand-800);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-brand-600);
+    outline-offset: 2px;
+  }
+}
+
+/* Google Material Symbols Outlined (self-hosted 34-icon subset from Google Fonts) */
+@font-face {
+  font-family: "Material Symbols Outlined";
+  font-style: normal;
+  font-weight: 400;
+  font-display: block;
+  src: url("../fonts/material-symbols-outlined.woff2") format("woff2");
+}
+
+.material-symbols-outlined {
+  font-family: "Material Symbols Outlined";
+  font-weight: normal;
+  font-style: normal;
+  font-size: 20px;
+  line-height: 1;
+  letter-spacing: normal;
+  text-transform: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+  word-wrap: normal;
+  direction: ltr;
+  flex-shrink: 0;
+  user-select: none;
+  -webkit-font-feature-settings: "liga";
+  font-feature-settings: "liga";
+  -webkit-font-smoothing: antialiased;
+  font-variation-settings: "FILL" 0, "wght" 400, "GRAD" 0, "opsz" 24;
+}
+
+.material-symbols-outlined.icon-sm {
+  font-size: 18px;
+}
+
+.material-symbols-outlined.icon-md {
+  font-size: 22px;
+}
+
+.material-symbols-outlined.icon-lg {
+  font-size: 26px;
+}
+
+/* Subtle Architectural Grid Surface */
+.bg-grid-subtle {
+  background-image:
+    linear-gradient(to right, rgb(15 23 42 / 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(15 23 42 / 0.035) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+/* Pure CSS Mobile Navigation Toggle */
+.mobile-nav-panel {
+  display: none;
+}
+
+.mobile-nav-close {
+  display: none;
+}
+
+#mobile-nav-toggle:checked ~ .site-header-inner .mobile-nav-open {
+  display: none;
+}
+
+#mobile-nav-toggle:checked ~ .site-header-inner .mobile-nav-close {
+  display: inline-flex;
+}
+
+#mobile-nav-toggle:checked ~ .mobile-nav-panel {
+  display: block;
+}
+
+#mobile-nav-toggle:focus-visible ~ .site-header-inner label[for="mobile-nav-toggle"] {
+  outline: 2px solid var(--color-brand-600);
+  outline-offset: 2px;
+}
+
+/* Pure CSS Interactive Development Phase Selector */
+.phase-panel {
+  display: none;
+}
+
+.phase-tab {
+  transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease, box-shadow 160ms ease;
+}
+
+#phase-1:checked ~ .phase-tabs label[for="phase-1"],
+#phase-2:checked ~ .phase-tabs label[for="phase-2"],
+#phase-3:checked ~ .phase-tabs label[for="phase-3"],
+#phase-4:checked ~ .phase-tabs label[for="phase-4"],
+#phase-5:checked ~ .phase-tabs label[for="phase-5"],
+#phase-6:checked ~ .phase-tabs label[for="phase-6"] {
+  background-color: var(--color-brand-600);
+  border-color: var(--color-brand-600);
+  color: #ffffff;
+  box-shadow: 0 4px 12px -2px rgb(26 86 219 / 0.28);
+}
+
+#phase-1:checked ~ .phase-tabs label[for="phase-1"] .phase-num,
+#phase-2:checked ~ .phase-tabs label[for="phase-2"] .phase-num,
+#phase-3:checked ~ .phase-tabs label[for="phase-3"] .phase-num,
+#phase-4:checked ~ .phase-tabs label[for="phase-4"] .phase-num,
+#phase-5:checked ~ .phase-tabs label[for="phase-5"] .phase-num,
+#phase-6:checked ~ .phase-tabs label[for="phase-6"] .phase-num {
+  color: #dbeafe;
+}
+
+#phase-1:focus-visible ~ .phase-tabs label[for="phase-1"],
+#phase-2:focus-visible ~ .phase-tabs label[for="phase-2"],
+#phase-3:focus-visible ~ .phase-tabs label[for="phase-3"],
+#phase-4:focus-visible ~ .phase-tabs label[for="phase-4"],
+#phase-5:focus-visible ~ .phase-tabs label[for="phase-5"],
+#phase-6:focus-visible ~ .phase-tabs label[for="phase-6"] {
+  outline: 2px solid var(--color-brand-600);
+  outline-offset: 2px;
+}
+
+#phase-1:checked ~ .phase-panels .panel-1,
+#phase-2:checked ~ .phase-panels .panel-2,
+#phase-3:checked ~ .phase-panels .panel-3,
+#phase-4:checked ~ .phase-panels .panel-4,
+#phase-5:checked ~ .phase-panels .panel-5,
+#phase-6:checked ~ .phase-panels .panel-6 {
+  display: block;
+  animation: panelFadeIn 220ms ease-out;
+}
+
+/* Pure CSS Interactive Core AI Taxonomy Filter */
+.filter-pill {
+  transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease;
+}
+
+#filter-all:checked ~ .filter-bar label[for="filter-all"],
+#filter-gen:checked ~ .filter-bar label[for="filter-gen"],
+#filter-agent:checked ~ .filter-bar label[for="filter-agent"],
+#filter-vision:checked ~ .filter-bar label[for="filter-vision"] {
+  background-color: var(--color-ink);
+  border-color: var(--color-ink);
+  color: #ffffff;
+}
+
+#filter-all:focus-visible ~ .filter-bar label[for="filter-all"],
+#filter-gen:focus-visible ~ .filter-bar label[for="filter-gen"],
+#filter-agent:focus-visible ~ .filter-bar label[for="filter-agent"],
+#filter-vision:focus-visible ~ .filter-bar label[for="filter-vision"] {
+  outline: 2px solid var(--color-brand-600);
+  outline-offset: 2px;
+}
+
+#filter-gen:checked ~ .taxonomy-grid .cat-card:not(.cat-gen),
+#filter-agent:checked ~ .taxonomy-grid .cat-card:not(.cat-agent),
+#filter-vision:checked ~ .taxonomy-grid .cat-card:not(.cat-vision) {
+  display: none;
+}
+
+#filter-all:checked ~ .filter-status .status-all,
+#filter-gen:checked ~ .filter-status .status-gen,
+#filter-agent:checked ~ .filter-status .status-agent,
+#filter-vision:checked ~ .filter-status .status-vision {
+  display: inline;
+}
+
+.filter-status span {
+  display: none;
+}
+
+/* Custom Select — removes native and customizable-select duplicate carets */
+select.custom-select {
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+  background-image: none;
+  align-items: center;
+}
+
+select.custom-select::picker-icon {
+  display: none;
+  content: "";
+}
+
+select.custom-select::-ms-expand {
+  display: none;
+}
+
+/* Native Details Accordion Styling */
+details summary {
+  list-style: none;
+}
+
+details summary::-webkit-details-marker {
+  display: none;
+}
+
+details[open] .accordion-body {
+  animation: panelFadeIn 180ms ease-out;
+}
+
+/* Pure CSS Style Selector Radio Pills in Brief Form */
+input[name="vibe"]:checked + span {
+  background-color: var(--color-brand-50);
+  border-color: var(--color-brand-600);
+  color: var(--color-brand-800);
+}
+
+input[name="vibe"]:focus-visible + span {
+  outline: 2px solid var(--color-brand-600);
+  outline-offset: 2px;
+}
+
+@keyframes panelFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Respect reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

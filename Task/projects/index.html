@@ -1,0 +1,1664 @@
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A structured, mobile-first web application layout built with HTML, CSS, and Tailwind CSS v4 mapping the full AI-oriented web development lifecycle, core AI categories, frontier model platforms, adjacent technologies, and future milestones.">
+  <meta name="theme-color" content="#1a56db">
+  <title>Lattice — AI Systems &amp; Web Engineering Architecture</title>
+
+  <!-- Google Fonts: Plus Jakarta Sans, Inter, and JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Compiled Tailwind CSS v4 (zero runtime JavaScript) -->
+  <link rel="stylesheet" href="./assets/css/styles.css">
+</head>
+<body class="bg-canvas text-ink font-sans antialiased">
+
+  <!-- Skip to Main Content (Accessibility) -->
+  <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:rounded-lg focus:bg-brand-600 focus:px-4 focus:py-2.5 focus:text-sm focus:font-semibold focus:text-white focus:shadow-lg">
+    Skip to main content
+  </a>
+
+  <!-- =========================================================
+       HEADER / STICKY NAVIGATION (Pure CSS Mobile Drawer)
+       ========================================================= -->
+  <header class="sticky top-0 z-50 border-b border-line bg-white/95 backdrop-blur-md">
+    <input type="checkbox" id="mobile-nav-toggle" class="sr-only" aria-label="Toggle navigation menu">
+
+    <div class="site-header-inner mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
+      <!-- Brand Identity -->
+      <a href="#overview" class="flex shrink-0 items-center gap-2.5 rounded-lg py-1 pr-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600" aria-label="Lattice Home">
+        <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-ink text-white shadow-xs" aria-hidden="true">
+          <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="3.5" y="3.5" width="7" height="7" rx="1.5" fill="#93C5FD"/>
+            <rect x="13.5" y="3.5" width="7" height="7" rx="1.5" stroke="#FFFFFF" stroke-width="1.75"/>
+            <rect x="3.5" y="13.5" width="7" height="7" rx="1.5" stroke="#FFFFFF" stroke-width="1.75"/>
+            <rect x="13.5" y="13.5" width="7" height="7" rx="1.5" fill="#FFFFFF"/>
+          </svg>
+        </span>
+        <span class="flex flex-col leading-none">
+          <span class="font-display text-lg font-extrabold tracking-tight text-ink">Lattice</span>
+          <span class="hidden text-[11px] font-medium tracking-wide text-ink-muted sm:block">AI Web Architecture</span>
+        </span>
+      </a>
+
+      <!-- Desktop Primary Navigation -->
+      <nav class="hidden items-center gap-1 lg:flex" aria-label="Primary navigation">
+        <a href="#process" class="whitespace-nowrap rounded-lg px-3 py-2 text-sm font-medium text-ink-secondary transition-colors hover:bg-surface-subtle hover:text-ink">Process</a>
+        <a href="#core-ai" class="whitespace-nowrap rounded-lg px-3 py-2 text-sm font-medium text-ink-secondary transition-colors hover:bg-surface-subtle hover:text-ink">Core AI</a>
+        <a href="#platforms" class="whitespace-nowrap rounded-lg px-3 py-2 text-sm font-medium text-ink-secondary transition-colors hover:bg-surface-subtle hover:text-ink">Platforms</a>
+        <a href="#adjacent" class="whitespace-nowrap rounded-lg px-3 py-2 text-sm font-medium text-ink-secondary transition-colors hover:bg-surface-subtle hover:text-ink">Adjacent Tech</a>
+        <a href="#milestones" class="whitespace-nowrap rounded-lg px-3 py-2 text-sm font-medium text-ink-secondary transition-colors hover:bg-surface-subtle hover:text-ink">Milestones</a>
+        <a href="#faq" class="whitespace-nowrap rounded-lg px-3 py-2 text-sm font-medium text-ink-secondary transition-colors hover:bg-surface-subtle hover:text-ink">FAQ</a>
+      </nav>
+
+      <!-- Header Right Controls -->
+      <div class="flex shrink-0 items-center gap-2.5">
+        <a href="#brief" class="hidden items-center gap-1.5 whitespace-nowrap rounded-lg bg-brand-600 px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-brand-700 sm:inline-flex">
+          <span>Project Brief</span>
+          <span class="material-symbols-outlined icon-sm" aria-hidden="true">arrow_forward</span>
+        </a>
+
+        <!-- Pure CSS Mobile Menu Button -->
+        <label for="mobile-nav-toggle" class="inline-flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-lg border border-line bg-white text-ink transition-colors hover:bg-surface-subtle lg:hidden" role="button" aria-label="Open or close navigation menu">
+          <span class="mobile-nav-open material-symbols-outlined icon-md" aria-hidden="true">menu</span>
+          <span class="mobile-nav-close material-symbols-outlined icon-md" aria-hidden="true">close</span>
+        </label>
+      </div>
+    </div>
+
+    <!-- Pure CSS Mobile Drawer -->
+    <nav class="mobile-nav-panel border-t border-line bg-white px-4 py-4 shadow-elevated lg:hidden" aria-label="Mobile navigation">
+      <div class="mx-auto flex max-w-7xl flex-col gap-1">
+        <a href="#process" class="flex min-h-11 items-center justify-between rounded-lg px-3 py-2.5 text-sm font-medium text-ink hover:bg-surface-subtle">
+          <span>Web Development Process</span>
+          <span class="material-symbols-outlined icon-sm text-ink-muted" aria-hidden="true">arrow_forward</span>
+        </a>
+        <a href="#core-ai" class="flex min-h-11 items-center justify-between rounded-lg px-3 py-2.5 text-sm font-medium text-ink hover:bg-surface-subtle">
+          <span>Core AI Technologies</span>
+          <span class="material-symbols-outlined icon-sm text-ink-muted" aria-hidden="true">arrow_forward</span>
+        </a>
+        <a href="#platforms" class="flex min-h-11 items-center justify-between rounded-lg px-3 py-2.5 text-sm font-medium text-ink hover:bg-surface-subtle">
+          <span>Models, Suites &amp; Platforms</span>
+          <span class="material-symbols-outlined icon-sm text-ink-muted" aria-hidden="true">arrow_forward</span>
+        </a>
+        <a href="#adjacent" class="flex min-h-11 items-center justify-between rounded-lg px-3 py-2.5 text-sm font-medium text-ink hover:bg-surface-subtle">
+          <span>Adjacent Advanced Tech</span>
+          <span class="material-symbols-outlined icon-sm text-ink-muted" aria-hidden="true">arrow_forward</span>
+        </a>
+        <a href="#milestones" class="flex min-h-11 items-center justify-between rounded-lg px-3 py-2.5 text-sm font-medium text-ink hover:bg-surface-subtle">
+          <span>Future Milestones (AGI / ASI)</span>
+          <span class="material-symbols-outlined icon-sm text-ink-muted" aria-hidden="true">arrow_forward</span>
+        </a>
+        <a href="#faq" class="flex min-h-11 items-center justify-between rounded-lg px-3 py-2.5 text-sm font-medium text-ink hover:bg-surface-subtle">
+          <span>Architecture FAQ</span>
+          <span class="material-symbols-outlined icon-sm text-ink-muted" aria-hidden="true">arrow_forward</span>
+        </a>
+        <div class="mt-2 border-t border-line pt-3">
+          <a href="#brief" class="flex min-h-11 w-full items-center justify-center gap-2 rounded-lg bg-brand-600 px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-brand-700">
+            <span>Configure Project Brief</span>
+            <span class="material-symbols-outlined icon-sm" aria-hidden="true">arrow_forward</span>
+          </a>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main-content">
+
+    <!-- =========================================================
+         HERO SECTION (Editorial Split Grid)
+         ========================================================= -->
+    <section id="overview" class="relative border-b border-line bg-white bg-grid-subtle">
+      <div class="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8 lg:py-20">
+        <div class="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
+
+          <!-- Left Editorial Column -->
+          <div class="min-w-0 lg:col-span-6">
+            <div class="inline-flex max-w-full items-center gap-2 rounded-full border border-brand-200 bg-brand-50 px-3.5 py-1.5 text-xs font-semibold text-brand-700">
+              <span class="material-symbols-outlined icon-sm" aria-hidden="true">layers</span>
+              <span class="truncate">Tailwind CSS v4 &middot; Pure HTML &amp; CSS</span>
+            </div>
+
+            <h1 class="mt-6 font-display text-3xl font-extrabold tracking-tight text-ink sm:text-5xl lg:text-[3.35rem] lg:leading-[1.08]">
+              Structured Web Architecture for Intelligent Systems.
+            </h1>
+
+            <p class="mt-5 max-w-xl text-base leading-relaxed text-ink-secondary sm:text-lg">
+              A disciplined, mobile-first web application layout uniting the full AI-oriented development lifecycle with core AI categories, frontier model ecosystems, adjacent physical technologies, and long-horizon milestones.
+            </p>
+
+            <!-- Action Row -->
+            <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
+              <a href="#process" class="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg bg-brand-600 px-5 py-3 text-sm font-semibold text-white shadow-xs transition-colors hover:bg-brand-700">
+                <span>Explore Dev Process</span>
+                <span class="material-symbols-outlined icon-sm" aria-hidden="true">arrow_forward</span>
+              </a>
+              <a href="#core-ai" class="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg border border-line-strong bg-white px-5 py-3 text-sm font-semibold text-ink transition-colors hover:border-ink-muted hover:bg-surface-subtle">
+                <span class="material-symbols-outlined icon-sm text-ink-secondary" aria-hidden="true">grid_view</span>
+                <span>Browse AI Taxonomy</span>
+              </a>
+            </div>
+
+            <!-- Factual Taxonomy Summary Strip -->
+            <dl class="mt-10 grid grid-cols-3 gap-4 border-t border-line pt-7 sm:gap-6">
+              <div class="min-w-0">
+                <dt class="text-xs font-medium text-ink-muted sm:text-sm">Core AI Domains</dt>
+                <dd class="mt-1 font-mono text-2xl font-semibold tracking-tight text-ink tabular-nums sm:text-3xl">08</dd>
+              </div>
+              <div class="min-w-0">
+                <dt class="text-xs font-medium text-ink-muted sm:text-sm">Models &amp; Hubs</dt>
+                <dd class="mt-1 font-mono text-2xl font-semibold tracking-tight text-ink tabular-nums sm:text-3xl">09</dd>
+              </div>
+              <div class="min-w-0">
+                <dt class="text-xs font-medium text-ink-muted sm:text-sm">Delivery Phases</dt>
+                <dd class="mt-1 font-mono text-2xl font-semibold tracking-tight text-ink tabular-nums sm:text-3xl">06</dd>
+              </div>
+            </dl>
+          </div>
+
+          <!-- Right Visual Showcase Column -->
+          <div class="min-w-0 lg:col-span-6">
+            <figure class="overflow-hidden rounded-2xl border border-line bg-white p-2 shadow-card sm:p-3">
+              <div class="aspect-[4/3] w-full overflow-hidden rounded-xl bg-surface-subtle">
+                <img
+                  src="./assets/images/hero-architecture.jpg"
+                  alt="Precision-milled stacked white architectural plates and clear frosted optical glass slabs with subtle cobalt refraction symbolizing layered web and AI system architecture"
+                  width="1200"
+                  height="900"
+                  class="h-full w-full object-cover"
+                >
+              </div>
+              <figcaption class="flex flex-wrap items-center justify-between gap-2 px-2 pb-1 pt-3 text-xs text-ink-muted">
+                <span class="inline-flex items-center gap-1.5 font-medium text-ink-secondary">
+                  <span class="material-symbols-outlined icon-sm text-brand-600" aria-hidden="true">code</span>
+                  <span>Semantic HTML5 &middot; CSS3 &middot; Tailwind v4</span>
+                </span>
+                <span class="font-mono text-[11px] uppercase tracking-wider text-ink-muted">320px&ndash;1920px Responsive</span>
+              </figcaption>
+            </figure>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         FOUR PILLARS NAVIGATION STRIP
+         ========================================================= -->
+    <section class="border-b border-line bg-canvas" aria-label="AI stack overview">
+      <div class="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+
+          <a href="#core-ai" class="group flex min-w-0 flex-col rounded-xl border border-line bg-white p-5 transition-all hover:border-brand-300 hover:shadow-elevated">
+            <div class="flex items-center justify-between gap-3">
+              <span class="font-mono text-xs font-semibold text-brand-700">01 / CORE</span>
+              <span class="material-symbols-outlined icon-sm text-ink-muted transition-transform group-hover:translate-x-0.5 group-hover:text-brand-600" aria-hidden="true">arrow_forward</span>
+            </div>
+            <h2 class="mt-3 font-display text-base font-bold text-ink">Core AI Technologies</h2>
+            <p class="mt-1.5 text-sm leading-relaxed text-ink-muted">8 foundational categories from generative synthesis to explainable governance.</p>
+          </a>
+
+          <a href="#platforms" class="group flex min-w-0 flex-col rounded-xl border border-line bg-white p-5 transition-all hover:border-brand-300 hover:shadow-elevated">
+            <div class="flex items-center justify-between gap-3">
+              <span class="font-mono text-xs font-semibold text-brand-700">02 / ECOSYSTEM</span>
+              <span class="material-symbols-outlined icon-sm text-ink-muted transition-transform group-hover:translate-x-0.5 group-hover:text-brand-600" aria-hidden="true">arrow_forward</span>
+            </div>
+            <h2 class="mt-3 font-display text-base font-bold text-ink">Models &amp; Platforms</h2>
+            <p class="mt-1.5 text-sm leading-relaxed text-ink-muted">6 frontier model families paired with Azure AI, Bedrock, and watsonx.ai.</p>
+          </a>
+
+          <a href="#adjacent" class="group flex min-w-0 flex-col rounded-xl border border-line bg-white p-5 transition-all hover:border-teal-700/40 hover:shadow-elevated">
+            <div class="flex items-center justify-between gap-3">
+              <span class="font-mono text-xs font-semibold text-teal-700">03 / PHYSICAL</span>
+              <span class="material-symbols-outlined icon-sm text-ink-muted transition-transform group-hover:translate-x-0.5 group-hover:text-teal-700" aria-hidden="true">arrow_forward</span>
+            </div>
+            <h2 class="mt-3 font-display text-base font-bold text-ink">Adjacent Technologies</h2>
+            <p class="mt-1.5 text-sm leading-relaxed text-ink-muted">Digital twins, robotics, autonomous driving, edge AIoT, and RPA bots.</p>
+          </a>
+
+          <a href="#milestones" class="group flex min-w-0 flex-col rounded-xl border border-line bg-white p-5 transition-all hover:border-ink-muted hover:shadow-elevated">
+            <div class="flex items-center justify-between gap-3">
+              <span class="font-mono text-xs font-semibold text-ink-secondary">04 / HORIZON</span>
+              <span class="material-symbols-outlined icon-sm text-ink-muted transition-transform group-hover:translate-x-0.5 group-hover:text-ink" aria-hidden="true">arrow_forward</span>
+            </div>
+            <h2 class="mt-3 font-display text-base font-bold text-ink">Future Milestones</h2>
+            <p class="mt-1.5 text-sm leading-relaxed text-ink-muted">Theoretical definitions of AGI and ASI framed objectively without hype.</p>
+          </a>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         WEB DEVELOPMENT PROCESS (AI-Oriented Lifecycle)
+         Pure CSS Interactive Phase Switcher + 6-Card Blueprint
+         ========================================================= -->
+    <section id="process" class="border-b border-line bg-white py-16 sm:py-20 lg:py-24">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+
+        <!-- Section Header + Editorial Blueprint Visual -->
+        <div class="grid grid-cols-1 items-end gap-8 lg:grid-cols-12 lg:gap-12">
+          <div class="min-w-0 lg:col-span-6">
+            <p class="font-mono text-xs font-semibold uppercase tracking-widest text-brand-700">End-to-End Methodology</p>
+            <h2 class="mt-3 font-display text-3xl font-extrabold tracking-tight text-ink sm:text-4xl">
+              Full AI-Oriented Web Development Process
+            </h2>
+            <p class="mt-4 text-base leading-relaxed text-ink-secondary">
+              Every intelligent web product follows a strict engineering sequence&mdash;moving from discovery and data scoping through Tailwind CSS v4 design tokens, semantic HTML implementation, model governance, and multi-viewport verification.
+            </p>
+            <div class="mt-6 flex flex-wrap items-center gap-2">
+              <span class="inline-flex items-center gap-1.5 rounded-full border border-line bg-canvas px-3 py-1 text-xs font-medium text-ink-secondary">
+                <span class="material-symbols-outlined icon-sm text-brand-600" aria-hidden="true">devices</span>
+                Mobile-First Grids
+              </span>
+              <span class="inline-flex items-center gap-1.5 rounded-full border border-line bg-canvas px-3 py-1 text-xs font-medium text-ink-secondary">
+                <span class="material-symbols-outlined icon-sm text-brand-600" aria-hidden="true">verified</span>
+                WCAG AA Contrast
+              </span>
+              <span class="inline-flex items-center gap-1.5 rounded-full border border-line bg-canvas px-3 py-1 text-xs font-medium text-ink-secondary">
+                <span class="material-symbols-outlined icon-sm text-brand-600" aria-hidden="true">speed</span>
+                Zero Runtime JS
+              </span>
+            </div>
+          </div>
+
+          <div class="min-w-0 lg:col-span-6">
+            <figure class="overflow-hidden rounded-2xl border border-line bg-canvas p-2 shadow-card">
+              <div class="aspect-[16/9] w-full overflow-hidden rounded-xl bg-surface-subtle">
+                <img
+                  src="./assets/images/process-blueprint.jpg"
+                  alt="Overhead studio photograph of architectural grid paper wireframes, anodized silver ruler, slate and blue glass swatches, and fine-nib pen representing structured web development planning"
+                  width="1280"
+                  height="720"
+                  loading="lazy"
+                  class="h-full w-full object-cover"
+                >
+              </div>
+              <figcaption class="px-2 pb-1 pt-2.5 text-xs text-ink-muted">
+                Wireframe structure, spacing grid, and color token calibration prior to markup authoring.
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+
+        <!-- Pure CSS Interactive Phase Selector -->
+        <div class="mt-12 rounded-2xl border border-line bg-canvas p-4 sm:p-6 lg:p-8">
+          <div class="mb-4 flex flex-wrap items-center justify-between gap-2">
+            <p class="text-sm font-semibold text-ink">Interactive Phase Inspector</p>
+            <p class="text-xs text-ink-muted">Select any phase to view activities, deliverables, and mapped AI capabilities.</p>
+          </div>
+
+          <input type="radio" name="dev-phase" id="phase-1" class="sr-only" checked>
+          <input type="radio" name="dev-phase" id="phase-2" class="sr-only">
+          <input type="radio" name="dev-phase" id="phase-3" class="sr-only">
+          <input type="radio" name="dev-phase" id="phase-4" class="sr-only">
+          <input type="radio" name="dev-phase" id="phase-5" class="sr-only">
+          <input type="radio" name="dev-phase" id="phase-6" class="sr-only">
+
+          <div class="phase-tabs grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-6" role="tablist" aria-label="Web development phases">
+            <label for="phase-1" class="phase-tab flex min-h-14 cursor-pointer flex-col justify-center rounded-xl border border-line bg-white px-3.5 py-2.5 text-left hover:border-line-strong">
+              <span class="phase-num font-mono text-[11px] font-semibold uppercase tracking-wider text-ink-muted">Phase 01</span>
+              <span class="mt-0.5 text-sm font-semibold">Discovery</span>
+            </label>
+            <label for="phase-2" class="phase-tab flex min-h-14 cursor-pointer flex-col justify-center rounded-xl border border-line bg-white px-3.5 py-2.5 text-left hover:border-line-strong">
+              <span class="phase-num font-mono text-[11px] font-semibold uppercase tracking-wider text-ink-muted">Phase 02</span>
+              <span class="mt-0.5 text-sm font-semibold">Architecture</span>
+            </label>
+            <label for="phase-3" class="phase-tab flex min-h-14 cursor-pointer flex-col justify-center rounded-xl border border-line bg-white px-3.5 py-2.5 text-left hover:border-line-strong">
+              <span class="phase-num font-mono text-[11px] font-semibold uppercase tracking-wider text-ink-muted">Phase 03</span>
+              <span class="mt-0.5 text-sm font-semibold">Design System</span>
+            </label>
+            <label for="phase-4" class="phase-tab flex min-h-14 cursor-pointer flex-col justify-center rounded-xl border border-line bg-white px-3.5 py-2.5 text-left hover:border-line-strong">
+              <span class="phase-num font-mono text-[11px] font-semibold uppercase tracking-wider text-ink-muted">Phase 04</span>
+              <span class="mt-0.5 text-sm font-semibold">HTML &amp; CSS</span>
+            </label>
+            <label for="phase-5" class="phase-tab flex min-h-14 cursor-pointer flex-col justify-center rounded-xl border border-line bg-white px-3.5 py-2.5 text-left hover:border-line-strong">
+              <span class="phase-num font-mono text-[11px] font-semibold uppercase tracking-wider text-ink-muted">Phase 05</span>
+              <span class="mt-0.5 text-sm font-semibold">AI Integration</span>
+            </label>
+            <label for="phase-6" class="phase-tab flex min-h-14 cursor-pointer flex-col justify-center rounded-xl border border-line bg-white px-3.5 py-2.5 text-left hover:border-line-strong">
+              <span class="phase-num font-mono text-[11px] font-semibold uppercase tracking-wider text-ink-muted">Phase 06</span>
+              <span class="mt-0.5 text-sm font-semibold">QA &amp; Launch</span>
+            </label>
+          </div>
+
+          <div class="phase-panels mt-5 rounded-xl border border-line bg-white p-5 sm:p-7">
+            <!-- Panel 1 -->
+            <div class="phase-panel panel-1">
+              <div class="grid grid-cols-1 gap-6 lg:grid-cols-12">
+                <div class="min-w-0 lg:col-span-7">
+                  <div class="flex items-center gap-3">
+                    <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-brand-50 text-brand-700">
+                      <span class="material-symbols-outlined" aria-hidden="true">search</span>
+                    </span>
+                    <div class="min-w-0">
+                      <span class="font-mono text-xs font-semibold text-brand-700">STEP 01 OF 06</span>
+                      <h3 class="font-display text-xl font-bold text-ink">Discovery, Scoping &amp; AI Feasibility</h3>
+                    </div>
+                  </div>
+                  <p class="mt-4 text-sm leading-relaxed text-ink-secondary sm:text-base">
+                    Define business objectives, target personas, content inventory, and whether each capability warrants deterministic logic, predictive ML, retrieval-augmented generation, or an agentic workflow.
+                  </p>
+                  <div class="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2">
+                    <div class="rounded-lg border border-line bg-canvas p-3.5">
+                      <p class="text-xs font-semibold uppercase tracking-wider text-ink-muted">Primary Inputs</p>
+                      <p class="mt-1 text-sm text-ink">Stakeholder brief, compliance boundaries, domain taxonomy, and latency targets.</p>
+                    </div>
+                    <div class="rounded-lg border border-line bg-canvas p-3.5">
+                      <p class="text-xs font-semibold uppercase tracking-wider text-ink-muted">Exit Gate</p>
+                      <p class="mt-1 text-sm text-ink">Approved architecture scope with clear human-in-the-loop checkpoints.</p>
+                    </div>
+                  </div>
+                </div>
+                <div class="min-w-0 border-t border-line pt-5 lg:col-span-5 lg:border-l lg:border-t-0 lg:pl-6 lg:pt-0">
+                  <h4 class="text-xs font-semibold uppercase tracking-wider text-ink-muted">Key Deliverables</h4>
+                  <ul class="mt-3 space-y-2.5 text-sm text-ink-secondary">
+                    <li class="flex items-start gap-2.5"><span class="material-symbols-outlined icon-sm mt-0.5 text-brand-600" aria-hidden="true">check_circle</span><span>Functional requirements &amp; user journey map</span></li>
+                    <li class="flex items-start gap-2.5"><span class="material-symbols-outlined icon-sm mt-0.5 text-brand-600" aria-hidden="true">check_circle</span><span>Model fit matrix (GPT, Claude, Gemini, Llama, Mistral)</span></li>
+                    <li class="flex items-start gap-2.5"><span class="material-symbols-outlined icon-sm mt-0.5 text-brand-600" aria-hidden="true">check_circle</span><span>Data privacy, explainability, and risk register</span></li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+            <!-- Panel 2 -->
+            <div class="phase-panel panel-2">
+              <div class="grid grid-cols-1 gap-6 lg:grid-cols-12">
+                <div class="min-w-0 lg:col-span-7">
+                  <div class="flex items-center gap-3">
+                    <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-brand-50 text-brand-700">
+                      <span class="material-symbols-outlined" aria-hidden="true">schema</span>
+                    </span>
+                    <div class="min-w-0">
+                      <span class="font-mono text-xs font-semibold text-brand-700">STEP 02 OF 06</span>
+                      <h3 class="font-display text-xl font-bold text-ink">Information Architecture &amp; Mobile-First UX</h3>
+                    </div>
+                  </div>
+                  <p class="mt-4 text-sm leading-relaxed text-ink-secondary sm:text-base">
+                    Organize complex technical taxonomies into scannable progressive-disclosure sections starting at 320px viewports before expanding gracefully into 2-, 3-, 4-, and 12-column desktop layouts.
+                  </p>
+                  <div class="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2">
+                    <div class="rounded-lg border border-line bg-canvas p-3.5">
+                      <p class="text-xs font-semibold uppercase tracking-wider text-ink-muted">UX Pattern</p>
+                      <p class="mt-1 text-sm text-ink">Card grids with strict equal hierarchy, scannable headers, and expandable specs.</p>
+                    </div>
+                    <div class="rounded-lg border border-line bg-canvas p-3.5">
+                      <p class="text-xs font-semibold uppercase tracking-wider text-ink-muted">Exit Gate</p>
+                      <p class="mt-1 text-sm text-ink">Zero horizontal overflow across wireframe breakpoints and clear heading outline.</p>
+                    </div>
+                  </div>
+                </div>
+                <div class="min-w-0 border-t border-line pt-5 lg:col-span-5 lg:border-l lg:border-t-0 lg:pl-6 lg:pt-0">
+                  <h4 class="text-xs font-semibold uppercase tracking-wider text-ink-muted">Key Deliverables</h4>
+                  <ul class="mt-3 space-y-2.5 text-sm text-ink-secondary">
+                    <li class="flex items-start gap-2.5"><span class="material-symbols-outlined icon-sm mt-0.5 text-brand-600" aria-hidden="true">check_circle</span><span>Sitemap &amp; landmark region specification</span></li>
+                    <li class="flex items-start gap-2.5"><span class="material-symbols-outlined icon-sm mt-0.5 text-brand-600" aria-hidden="true">check_circle</span><span>Responsive wireframes (375px, 768px, 1280px, 1440px)</span></li>
+                    <li class="flex items-start gap-2.5"><span class="material-symbols-outlined icon-sm mt-0.5 text-brand-600" aria-hidden="true">check_circle</span><span>Keyboard navigation &amp; focus-order blueprint</span></li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+            <!-- Panel 3 -->
+            <div class="phase-panel panel-3">
+              <div class="grid grid-cols-1 gap-6 lg:grid-cols-12">
+                <div class="min-w-0 lg:col-span-7">
+                  <div class="flex items-center gap-3">
+                    <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-brand-50 text-brand-700">
+                      <span class="material-symbols-outlined" aria-hidden="true">palette</span>
+                    </span>
+                    <div class="min-w-0">
+                      <span class="font-mono text-xs font-semibold text-brand-700">STEP 03 OF 06</span>
+                      <h3 class="font-display text-xl font-bold text-ink">Design System &amp; Tailwind CSS v4 Tokens</h3>
+                    </div>
+                  </div>
+                  <p class="mt-4 text-sm leading-relaxed text-ink-secondary sm:text-base">
+                    Centralize color semantics, typography pairings, spacing cadence, shadows, and concentric border radii inside Tailwind v4&rsquo;s native CSS-first <code class="rounded bg-surface-subtle px-1.5 py-0.5 font-mono text-xs text-ink">@theme</code> directive.
+                  </p>
+                  <div class="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2">
+                    <div class="rounded-lg border border-line bg-canvas p-3.5">
+                      <p class="text-xs font-semibold uppercase tracking-wider text-ink-muted">Google Typography</p>
+                      <p class="mt-1 text-sm text-ink">Plus Jakarta Sans, Inter, and JetBrains Mono paired with Material Symbols.</p>
+                    </div>
+                    <div class="rounded-lg border border-line bg-canvas p-3.5">
+                      <p class="text-xs font-semibold uppercase tracking-wider text-ink-muted">Corner Scale</p>
+                      <p class="mt-1 text-sm text-ink">16px outer frames, 12px inner panels, 8px buttons/inputs, pill tags.</p>
+                    </div>
+                  </div>
+                </div>
+                <div class="min-w-0 border-t border-line pt-5 lg:col-span-5 lg:border-l lg:border-t-0 lg:pl-6 lg:pt-0">
+                  <h4 class="text-xs font-semibold uppercase tracking-wider text-ink-muted">Key Deliverables</h4>
+                  <ul class="mt-3 space-y-2.5 text-sm text-ink-secondary">
+                    <li class="flex items-start gap-2.5"><span class="material-symbols-outlined icon-sm mt-0.5 text-brand-600" aria-hidden="true">check_circle</span><span>WCAG AA/AAA verified surface-to-text contrast table</span></li>
+                    <li class="flex items-start gap-2.5"><span class="material-symbols-outlined icon-sm mt-0.5 text-brand-600" aria-hidden="true">check_circle</span><span>Production <code class="font-mono text-xs text-ink">src/input.css</code> with <code class="font-mono text-xs text-ink">@theme</code> tokens</span></li>
+                    <li class="flex items-start gap-2.5"><span class="material-symbols-outlined icon-sm mt-0.5 text-brand-600" aria-hidden="true">check_circle</span><span>Reusable icon-box, pill, badge, and card recipes</span></li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+            <!-- Panel 4 -->
+            <div class="phase-panel panel-4">
+              <div class="grid grid-cols-1 gap-6 lg:grid-cols-12">
+                <div class="min-w-0 lg:col-span-7">
+                  <div class="flex items-center gap-3">
+                    <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-brand-50 text-brand-700">
+                      <span class="material-symbols-outlined" aria-hidden="true">build</span>
+                    </span>
+                    <div class="min-w-0">
+                      <span class="font-mono text-xs font-semibold text-brand-700">STEP 04 OF 06</span>
+                      <h3 class="font-display text-xl font-bold text-ink">Semantic HTML5 &amp; Pure CSS Engineering</h3>
+                    </div>
+                  </div>
+                  <p class="mt-4 text-sm leading-relaxed text-ink-secondary sm:text-base">
+                    Build resilient page structure using semantic elements, explicit <code class="rounded bg-surface-subtle px-1.5 py-0.5 font-mono text-xs text-ink">min-w-0</code> constraints, intrinsic aspect-ratio media frames, and CSS-only controls without runtime script weight.
+                  </p>
+                  <div class="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2">
+                    <div class="rounded-lg border border-line bg-canvas p-3.5">
+                      <p class="text-xs font-semibold uppercase tracking-wider text-ink-muted">Zero-JS Controls</p>
+                      <p class="mt-1 text-sm text-ink">Mobile drawer, tabbed phase inspector, category filter, and exclusive FAQ.</p>
+                    </div>
+                    <div class="rounded-lg border border-line bg-canvas p-3.5">
+                      <p class="text-xs font-semibold uppercase tracking-wider text-ink-muted">Compilation</p>
+                      <p class="mt-1 text-sm text-ink">Compiled via <code class="font-mono text-xs text-ink">@tailwindcss/cli</code> into a single minified stylesheet.</p>
+                    </div>
+                  </div>
+                </div>
+                <div class="min-w-0 border-t border-line pt-5 lg:col-span-5 lg:border-l lg:border-t-0 lg:pl-6 lg:pt-0">
+                  <h4 class="text-xs font-semibold uppercase tracking-wider text-ink-muted">Key Deliverables</h4>
+                  <ul class="mt-3 space-y-2.5 text-sm text-ink-secondary">
+                    <li class="flex items-start gap-2.5"><span class="material-symbols-outlined icon-sm mt-0.5 text-brand-600" aria-hidden="true">check_circle</span><span>Accessible landmarks, ARIA labels, and skip navigation</span></li>
+                    <li class="flex items-start gap-2.5"><span class="material-symbols-outlined icon-sm mt-0.5 text-brand-600" aria-hidden="true">check_circle</span><span>Overflow-safe table containers and wrapping badges</span></li>
+                    <li class="flex items-start gap-2.5"><span class="material-symbols-outlined icon-sm mt-0.5 text-brand-600" aria-hidden="true">check_circle</span><span>Self-hosted Material Symbols woff2 subset for reliability</span></li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+            <!-- Panel 5 -->
+            <div class="phase-panel panel-5">
+              <div class="grid grid-cols-1 gap-6 lg:grid-cols-12">
+                <div class="min-w-0 lg:col-span-7">
+                  <div class="flex items-center gap-3">
+                    <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-brand-50 text-brand-700">
+                      <span class="material-symbols-outlined" aria-hidden="true">hub</span>
+                    </span>
+                    <div class="min-w-0">
+                      <span class="font-mono text-xs font-semibold text-brand-700">STEP 05 OF 06</span>
+                      <h3 class="font-display text-xl font-bold text-ink">AI Integration, Retrieval &amp; Governance</h3>
+                    </div>
+                  </div>
+                  <p class="mt-4 text-sm leading-relaxed text-ink-secondary sm:text-base">
+                    When evolving a static interface into a full application, bind clean presentation slots to enterprise hubs (Azure AI, Amazon Bedrock, IBM watsonx.ai), retrieval pipelines, and auditable policy rules.
+                  </p>
+                  <div class="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2">
+                    <div class="rounded-lg border border-line bg-canvas p-3.5">
+                      <p class="text-xs font-semibold uppercase tracking-wider text-ink-muted">Reliability Layer</p>
+                      <p class="mt-1 text-sm text-ink">Neurosymbolic schema validation, citations, and deterministic fallback UI.</p>
+                    </div>
+                    <div class="rounded-lg border border-line bg-canvas p-3.5">
+                      <p class="text-xs font-semibold uppercase tracking-wider text-ink-muted">Transparency</p>
+                      <p class="mt-1 text-sm text-ink">XAI source indicators and explicit AI-assisted state labeling.</p>
+                    </div>
+                  </div>
+                </div>
+                <div class="min-w-0 border-t border-line pt-5 lg:col-span-5 lg:border-l lg:border-t-0 lg:pl-6 lg:pt-0">
+                  <h4 class="text-xs font-semibold uppercase tracking-wider text-ink-muted">Key Deliverables</h4>
+                  <ul class="mt-3 space-y-2.5 text-sm text-ink-secondary">
+                    <li class="flex items-start gap-2.5"><span class="material-symbols-outlined icon-sm mt-0.5 text-brand-600" aria-hidden="true">check_circle</span><span>Structured prompt &amp; tool-calling contract schemas</span></li>
+                    <li class="flex items-start gap-2.5"><span class="material-symbols-outlined icon-sm mt-0.5 text-brand-600" aria-hidden="true">check_circle</span><span>Retrieval index design for NLP &amp; multimodal queries</span></li>
+                    <li class="flex items-start gap-2.5"><span class="material-symbols-outlined icon-sm mt-0.5 text-brand-600" aria-hidden="true">check_circle</span><span>Evaluation harness for accuracy, bias, and drift</span></li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+            <!-- Panel 6 -->
+            <div class="phase-panel panel-6">
+              <div class="grid grid-cols-1 gap-6 lg:grid-cols-12">
+                <div class="min-w-0 lg:col-span-7">
+                  <div class="flex items-center gap-3">
+                    <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-brand-50 text-brand-700">
+                      <span class="material-symbols-outlined" aria-hidden="true">rocket_launch</span>
+                    </span>
+                    <div class="min-w-0">
+                      <span class="font-mono text-xs font-semibold text-brand-700">STEP 06 OF 06</span>
+                      <h3 class="font-display text-xl font-bold text-ink">Responsive QA, Deployment &amp; Observability</h3>
+                    </div>
+                  </div>
+                  <p class="mt-4 text-sm leading-relaxed text-ink-secondary sm:text-base">
+                    Verify visual alignment, image framing, interactive states, keyboard traversal, and contrast from compact phones to ultra-wide displays before shipping behind edge caching and continuous monitoring.
+                  </p>
+                  <div class="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2">
+                    <div class="rounded-lg border border-line bg-canvas p-3.5">
+                      <p class="text-xs font-semibold uppercase tracking-wider text-ink-muted">Viewport Matrix</p>
+                      <p class="mt-1 text-sm text-ink">320px, 375px, 768px, 1024px, 1280px, 1440px, and print layout verification.</p>
+                    </div>
+                    <div class="rounded-lg border border-line bg-canvas p-3.5">
+                      <p class="text-xs font-semibold uppercase tracking-wider text-ink-muted">Edge Readiness</p>
+                      <p class="mt-1 text-sm text-ink">Static asset caching paired with optional on-device SLM inference hooks.</p>
+                    </div>
+                  </div>
+                </div>
+                <div class="min-w-0 border-t border-line pt-5 lg:col-span-5 lg:border-l lg:border-t-0 lg:pl-6 lg:pt-0">
+                  <h4 class="text-xs font-semibold uppercase tracking-wider text-ink-muted">Key Deliverables</h4>
+                  <ul class="mt-3 space-y-2.5 text-sm text-ink-secondary">
+                    <li class="flex items-start gap-2.5"><span class="material-symbols-outlined icon-sm mt-0.5 text-brand-600" aria-hidden="true">check_circle</span><span>Zero-overflow &amp; broken-asset browser audit report</span></li>
+                    <li class="flex items-start gap-2.5"><span class="material-symbols-outlined icon-sm mt-0.5 text-brand-600" aria-hidden="true">check_circle</span><span>Minified static bundle ready for any CDN host</span></li>
+                    <li class="flex items-start gap-2.5"><span class="material-symbols-outlined icon-sm mt-0.5 text-brand-600" aria-hidden="true">check_circle</span><span>Accessibility, motion-preference, and SEO metadata check</span></li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Complete 6-Step Overview Grid -->
+        <div class="mt-10 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
+          <article class="flex min-w-0 flex-col rounded-2xl border border-line bg-white p-6">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-mono text-xs font-semibold text-brand-700">01 &middot; Strategy</span>
+              <span class="material-symbols-outlined icon-sm text-ink-muted" aria-hidden="true">search</span>
+            </div>
+            <h3 class="mt-3 font-display text-lg font-bold text-ink">Scope &amp; Model Mapping</h3>
+            <p class="mt-2 text-sm leading-relaxed text-ink-muted">Align user problems with the right AI tier&mdash;deterministic rules, predictive analytics, or generative reasoning&mdash;before writing markup.</p>
+            <p class="mt-auto pt-4 font-mono text-[11px] font-medium text-ink-secondary">AI Fit: Predictive AI &middot; Reasoning</p>
+          </article>
+
+          <article class="flex min-w-0 flex-col rounded-2xl border border-line bg-white p-6">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-mono text-xs font-semibold text-brand-700">02 &middot; Structure</span>
+              <span class="material-symbols-outlined icon-sm text-ink-muted" aria-hidden="true">architecture</span>
+            </div>
+            <h3 class="mt-3 font-display text-lg font-bold text-ink">Taxonomy &amp; Wireframes</h3>
+            <p class="mt-2 text-sm leading-relaxed text-ink-muted">Define mobile-first reading flow, landmark regions, and progressive disclosure patterns so dense technical data stays effortless to scan.</p>
+            <p class="mt-auto pt-4 font-mono text-[11px] font-medium text-ink-secondary">AI Fit: NLP Search &middot; Summarization</p>
+          </article>
+
+          <article class="flex min-w-0 flex-col rounded-2xl border border-line bg-white p-6">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-mono text-xs font-semibold text-brand-700">03 &middot; Tokens</span>
+              <span class="material-symbols-outlined icon-sm text-ink-muted" aria-hidden="true">palette</span>
+            </div>
+            <h3 class="mt-3 font-display text-lg font-bold text-ink">Tailwind v4 Design System</h3>
+            <p class="mt-2 text-sm leading-relaxed text-ink-muted">Encode accessible palette pairs, font families, spacing scale, and concentric radii directly inside <code class="font-mono text-xs text-ink">@theme</code> variables.</p>
+            <p class="mt-auto pt-4 font-mono text-[11px] font-medium text-ink-secondary">Stack: Google Fonts &middot; Material Symbols</p>
+          </article>
+
+          <article class="flex min-w-0 flex-col rounded-2xl border border-line bg-white p-6">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-mono text-xs font-semibold text-brand-700">04 &middot; Build</span>
+              <span class="material-symbols-outlined icon-sm text-ink-muted" aria-hidden="true">code</span>
+            </div>
+            <h3 class="mt-3 font-display text-lg font-bold text-ink">Pure HTML &amp; CSS Frontend</h3>
+            <p class="mt-2 text-sm leading-relaxed text-ink-muted">Compose semantic components with CSS Grid, Flexbox, radio-driven filters, checkbox drawers, and native <code class="font-mono text-xs text-ink">&lt;details&gt;</code> disclosures.</p>
+            <p class="mt-auto pt-4 font-mono text-[11px] font-medium text-ink-secondary">Output: Compiled Minified CSS</p>
+          </article>
+
+          <article class="flex min-w-0 flex-col rounded-2xl border border-line bg-white p-6">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-mono text-xs font-semibold text-brand-700">05 &middot; Governance</span>
+              <span class="material-symbols-outlined icon-sm text-ink-muted" aria-hidden="true">security</span>
+            </div>
+            <h3 class="mt-3 font-display text-lg font-bold text-ink">Evaluation &amp; Explainability</h3>
+            <p class="mt-2 text-sm leading-relaxed text-ink-muted">Pair future API integrations with attribution notes, schema checks, and audit logs so users can inspect how outputs are generated.</p>
+            <p class="mt-auto pt-4 font-mono text-[11px] font-medium text-ink-secondary">AI Fit: XAI &middot; Neurosymbolic AI</p>
+          </article>
+
+          <article class="flex min-w-0 flex-col rounded-2xl border border-line bg-white p-6">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-mono text-xs font-semibold text-brand-700">06 &middot; Verify</span>
+              <span class="material-symbols-outlined icon-sm text-ink-muted" aria-hidden="true">verified</span>
+            </div>
+            <h3 class="mt-3 font-display text-lg font-bold text-ink">Responsive QA &amp; Delivery</h3>
+            <p class="mt-2 text-sm leading-relaxed text-ink-muted">Audit every card, badge, image aspect ratio, and navigation state across mobile, tablet, laptop, and wide desktop screens before shipping.</p>
+            <p class="mt-auto pt-4 font-mono text-[11px] font-medium text-ink-secondary">AI Fit: Edge AI &middot; Continuous QA</p>
+          </article>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- =========================================================
+         CORE AI TECHNOLOGIES & CATEGORIES (Pure CSS Filter Grid)
+         ========================================================= -->
+    <section id="core-ai" class="border-b border-line bg-canvas py-16 sm:py-20 lg:py-24">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+
+        <!-- Intro Card Pairing Copy + Studio Visual -->
+        <div class="grid grid-cols-1 items-center gap-8 rounded-2xl border border-line bg-white p-6 shadow-card sm:p-8 lg:grid-cols-12 lg:gap-10">
+          <div class="min-w-0 lg:col-span-6">
+            <p class="font-mono text-xs font-semibold uppercase tracking-widest text-brand-700">Layer 01 &middot; Foundations</p>
+            <h2 class="mt-3 font-display text-3xl font-extrabold tracking-tight text-ink sm:text-4xl">
+              Core AI Technologies &amp; Categories
+            </h2>
+            <p class="mt-4 text-base leading-relaxed text-ink-secondary">
+              Eight foundational disciplines power modern intelligent applications. Use the pure-CSS filter below to focus by technical capability, and open any card&rsquo;s engineering specification for its web architecture role.
+            </p>
+          </div>
+          <div class="min-w-0 lg:col-span-6">
+            <div class="aspect-[16/9] w-full overflow-hidden rounded-xl border border-line bg-surface-subtle">
+              <img
+                src="./assets/images/core-ai-layers.jpg"
+                alt="Stepped rows of translucent frosted optical glass tiles, white ceramic squares, and sapphire prisms representing structured core AI categories"
+                width="1280"
+                height="720"
+                loading="lazy"
+                class="h-full w-full object-cover"
+              >
+            </div>
+          </div>
+        </div>
+
+        <!-- Pure CSS Radio-Driven Category Filter -->
+        <div class="mt-10">
+          <input type="radio" name="ai-filter" id="filter-all" class="sr-only" checked>
+          <input type="radio" name="ai-filter" id="filter-gen" class="sr-only">
+          <input type="radio" name="ai-filter" id="filter-agent" class="sr-only">
+          <input type="radio" name="ai-filter" id="filter-vision" class="sr-only">
+
+          <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+            <div class="filter-bar flex flex-wrap gap-2" role="group" aria-label="Filter core AI categories">
+              <label for="filter-all" class="filter-pill inline-flex min-h-10 cursor-pointer items-center rounded-full border border-line-strong bg-white px-4 py-2 text-sm font-medium text-ink-secondary hover:border-ink-muted hover:text-ink">
+                All Categories (8)
+              </label>
+              <label for="filter-gen" class="filter-pill inline-flex min-h-10 cursor-pointer items-center rounded-full border border-line-strong bg-white px-4 py-2 text-sm font-medium text-ink-secondary hover:border-ink-muted hover:text-ink">
+                Generative &amp; Language (3)
+              </label>
+              <label for="filter-agent" class="filter-pill inline-flex min-h-10 cursor-pointer items-center rounded-full border border-line-strong bg-white px-4 py-2 text-sm font-medium text-ink-secondary hover:border-ink-muted hover:text-ink">
+                Reasoning &amp; Agents (2)
+              </label>
+              <label for="filter-vision" class="filter-pill inline-flex min-h-10 cursor-pointer items-center rounded-full border border-line-strong bg-white px-4 py-2 text-sm font-medium text-ink-secondary hover:border-ink-muted hover:text-ink">
+                Vision &amp; Analytics (3)
+              </label>
+            </div>
+          </div>
+
+          <p class="filter-status mt-4 text-xs font-medium text-ink-muted" aria-live="polite">
+            <span class="status-all">Showing all 8 core AI technology categories.</span>
+            <span class="status-gen">Showing 3 categories focused on generative media, multimodal workflows, and language.</span>
+            <span class="status-agent">Showing 2 categories focused on multi-step tool planning and neurosymbolic logic.</span>
+            <span class="status-vision">Showing 3 categories focused on computer vision, interpretability, and forecasting.</span>
+          </p>
+
+          <!-- 8 Core AI Technology Cards -->
+          <div class="taxonomy-grid mt-6 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-4">
+
+            <!-- 1. Generative AI -->
+            <article class="cat-card cat-gen flex min-w-0 flex-col rounded-2xl border border-line bg-white p-6 shadow-card transition-shadow hover:shadow-elevated">
+              <div class="flex items-start justify-between gap-3">
+                <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border border-brand-200 bg-brand-50 text-brand-700">
+                  <span class="material-symbols-outlined icon-md" aria-hidden="true">auto_awesome</span>
+                </span>
+                <span class="rounded-full bg-brand-50 px-2.5 py-1 font-mono text-[11px] font-semibold text-brand-700">Synthesis</span>
+              </div>
+              <h3 class="mt-4 font-display text-lg font-bold text-ink">Generative AI</h3>
+              <p class="mt-2 text-sm leading-relaxed text-ink-secondary">
+                Creates original text, source code, images, audio, and video directly from structured natural-language prompts.
+              </p>
+              <details class="group mt-auto pt-4">
+                <summary class="flex cursor-pointer items-center justify-between gap-2 border-t border-line pt-3 text-xs font-semibold text-brand-700 hover:text-brand-800">
+                  <span>Engineering specification</span>
+                  <span class="material-symbols-outlined icon-sm transition-transform group-open:rotate-180" aria-hidden="true">expand_more</span>
+                </summary>
+                <div class="accordion-body mt-2.5 space-y-1.5 text-xs leading-relaxed text-ink-muted">
+                  <p><strong class="text-ink">Web Role:</strong> Drafting copilots, code assistance, and asset variation workflows.</p>
+                  <p><strong class="text-ink">Guardrail:</strong> Output provenance labels and human review before publishing.</p>
+                </div>
+              </details>
+            </article>
+
+            <!-- 2. Agentic AI / AI Agents -->
+            <article class="cat-card cat-agent flex min-w-0 flex-col rounded-2xl border border-line bg-white p-6 shadow-card transition-shadow hover:shadow-elevated">
+              <div class="flex items-start justify-between gap-3">
+                <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border border-brand-200 bg-brand-50 text-brand-700">
+                  <span class="material-symbols-outlined icon-md" aria-hidden="true">account_tree</span>
+                </span>
+                <span class="rounded-full bg-brand-50 px-2.5 py-1 font-mono text-[11px] font-semibold text-brand-700">Autonomy</span>
+              </div>
+              <h3 class="mt-4 font-display text-lg font-bold text-ink">Agentic AI / AI Agents</h3>
+              <p class="mt-2 text-sm leading-relaxed text-ink-secondary">
+                Systems that plan, invoke external tools and APIs, and complete multi-step tasks with minimal supervision.
+              </p>
+              <details class="group mt-auto pt-4">
+                <summary class="flex cursor-pointer items-center justify-between gap-2 border-t border-line pt-3 text-xs font-semibold text-brand-700 hover:text-brand-800">
+                  <span>Engineering specification</span>
+                  <span class="material-symbols-outlined icon-sm transition-transform group-open:rotate-180" aria-hidden="true">expand_more</span>
+                </summary>
+                <div class="accordion-body mt-2.5 space-y-1.5 text-xs leading-relaxed text-ink-muted">
+                  <p><strong class="text-ink">Web Role:</strong> Task orchestration panels, step traces, and approval gates.</p>
+                  <p><strong class="text-ink">Guardrail:</strong> Scoped tool permissions and reversible state checkpoints.</p>
+                </div>
+              </details>
+            </article>
+
+            <!-- 3. Multimodal AI -->
+            <article class="cat-card cat-gen flex min-w-0 flex-col rounded-2xl border border-line bg-white p-6 shadow-card transition-shadow hover:shadow-elevated">
+              <div class="flex items-start justify-between gap-3">
+                <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border border-brand-200 bg-brand-50 text-brand-700">
+                  <span class="material-symbols-outlined icon-md" aria-hidden="true">layers</span>
+                </span>
+                <span class="rounded-full bg-brand-50 px-2.5 py-1 font-mono text-[11px] font-semibold text-brand-700">Unified</span>
+              </div>
+              <h3 class="mt-4 font-display text-lg font-bold text-ink">Multimodal AI</h3>
+              <p class="mt-2 text-sm leading-relaxed text-ink-secondary">
+                Processes and combines text, vision, audio, and video simultaneously inside a single unified workflow.
+              </p>
+              <details class="group mt-auto pt-4">
+                <summary class="flex cursor-pointer items-center justify-between gap-2 border-t border-line pt-3 text-xs font-semibold text-brand-700 hover:text-brand-800">
+                  <span>Engineering specification</span>
+                  <span class="material-symbols-outlined icon-sm transition-transform group-open:rotate-180" aria-hidden="true">expand_more</span>
+                </summary>
+                <div class="accordion-body mt-2.5 space-y-1.5 text-xs leading-relaxed text-ink-muted">
+                  <p><strong class="text-ink">Web Role:</strong> Document upload viewers, visual Q&amp;A, and voice-to-UI search.</p>
+                  <p><strong class="text-ink">Guardrail:</strong> Explicit media format limits and accessible alt transcripts.</p>
+                </div>
+              </details>
+            </article>
+
+            <!-- 4. NLP & NLG -->
+            <article class="cat-card cat-gen flex min-w-0 flex-col rounded-2xl border border-line bg-white p-6 shadow-card transition-shadow hover:shadow-elevated">
+              <div class="flex items-start justify-between gap-3">
+                <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border border-brand-200 bg-brand-50 text-brand-700">
+                  <span class="material-symbols-outlined icon-md" aria-hidden="true">translate</span>
+                </span>
+                <span class="rounded-full bg-brand-50 px-2.5 py-1 font-mono text-[11px] font-semibold text-brand-700">Language</span>
+              </div>
+              <h3 class="mt-4 font-display text-lg font-bold text-ink">NLP &amp; NLG</h3>
+              <p class="mt-2 text-sm leading-relaxed text-ink-secondary">
+                Natural Language Processing and Generation powering semantic search, summarization, extraction, and translation.
+              </p>
+              <details class="group mt-auto pt-4">
+                <summary class="flex cursor-pointer items-center justify-between gap-2 border-t border-line pt-3 text-xs font-semibold text-brand-700 hover:text-brand-800">
+                  <span>Engineering specification</span>
+                  <span class="material-symbols-outlined icon-sm transition-transform group-open:rotate-180" aria-hidden="true">expand_more</span>
+                </summary>
+                <div class="accordion-body mt-2.5 space-y-1.5 text-xs leading-relaxed text-ink-muted">
+                  <p><strong class="text-ink">Web Role:</strong> Site search interfaces, multilingual content, and brief summaries.</p>
+                  <p><strong class="text-ink">Guardrail:</strong> Source citation linking and terminology consistency checks.</p>
+                </div>
+              </details>
+            </article>
+
+            <!-- 5. Computer Vision -->
+            <article class="cat-card cat-vision flex min-w-0 flex-col rounded-2xl border border-line bg-white p-6 shadow-card transition-shadow hover:shadow-elevated">
+              <div class="flex items-start justify-between gap-3">
+                <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border border-teal-200 bg-teal-50 text-teal-700">
+                  <span class="material-symbols-outlined icon-md" aria-hidden="true">visibility</span>
+                </span>
+                <span class="rounded-full bg-teal-50 px-2.5 py-1 font-mono text-[11px] font-semibold text-teal-800">Perception</span>
+              </div>
+              <h3 class="mt-4 font-display text-lg font-bold text-ink">Computer Vision</h3>
+              <p class="mt-2 text-sm leading-relaxed text-ink-secondary">
+                Object detection, automated quality inspection, medical imaging analysis, and continuous video analytics.
+              </p>
+              <details class="group mt-auto pt-4">
+                <summary class="flex cursor-pointer items-center justify-between gap-2 border-t border-line pt-3 text-xs font-semibold text-brand-700 hover:text-brand-800">
+                  <span>Engineering specification</span>
+                  <span class="material-symbols-outlined icon-sm transition-transform group-open:rotate-180" aria-hidden="true">expand_more</span>
+                </summary>
+                <div class="accordion-body mt-2.5 space-y-1.5 text-xs leading-relaxed text-ink-muted">
+                  <p><strong class="text-ink">Web Role:</strong> Annotation canvases, inspection galleries, and confidence overlays.</p>
+                  <p><strong class="text-ink">Guardrail:</strong> Clear false-positive thresholds and clinician/operator review.</p>
+                </div>
+              </details>
+            </article>
+
+            <!-- 6. Neurosymbolic AI -->
+            <article class="cat-card cat-agent flex min-w-0 flex-col rounded-2xl border border-line bg-white p-6 shadow-card transition-shadow hover:shadow-elevated">
+              <div class="flex items-start justify-between gap-3">
+                <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border border-brand-200 bg-brand-50 text-brand-700">
+                  <span class="material-symbols-outlined icon-md" aria-hidden="true">psychology</span>
+                </span>
+                <span class="rounded-full bg-brand-50 px-2.5 py-1 font-mono text-[11px] font-semibold text-brand-700">Hybrid</span>
+              </div>
+              <h3 class="mt-4 font-display text-lg font-bold text-ink">Neurosymbolic AI</h3>
+              <p class="mt-2 text-sm leading-relaxed text-ink-secondary">
+                Blends statistical neural networks with structured formal logic, knowledge graphs, and deterministic rules.
+              </p>
+              <details class="group mt-auto pt-4">
+                <summary class="flex cursor-pointer items-center justify-between gap-2 border-t border-line pt-3 text-xs font-semibold text-brand-700 hover:text-brand-800">
+                  <span>Engineering specification</span>
+                  <span class="material-symbols-outlined icon-sm transition-transform group-open:rotate-180" aria-hidden="true">expand_more</span>
+                </summary>
+                <div class="accordion-body mt-2.5 space-y-1.5 text-xs leading-relaxed text-ink-muted">
+                  <p><strong class="text-ink">Web Role:</strong> Policy-compliant form validation and verifiable decision trees.</p>
+                  <p><strong class="text-ink">Guardrail:</strong> Deterministic rule assertions enforce hard business invariants.</p>
+                </div>
+              </details>
+            </article>
+
+            <!-- 7. Explainable AI (XAI) -->
+            <article class="cat-card cat-vision flex min-w-0 flex-col rounded-2xl border border-line bg-white p-6 shadow-card transition-shadow hover:shadow-elevated">
+              <div class="flex items-start justify-between gap-3">
+                <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border border-teal-200 bg-teal-50 text-teal-700">
+                  <span class="material-symbols-outlined icon-md" aria-hidden="true">model_training</span>
+                </span>
+                <span class="rounded-full bg-teal-50 px-2.5 py-1 font-mono text-[11px] font-semibold text-teal-800">Governance</span>
+              </div>
+              <h3 class="mt-4 font-display text-lg font-bold text-ink">Explainable AI (XAI)</h3>
+              <p class="mt-2 text-sm leading-relaxed text-ink-secondary">
+                Focuses on feature interpretability, formal model auditing, attribution trails, and decision transparency.
+              </p>
+              <details class="group mt-auto pt-4">
+                <summary class="flex cursor-pointer items-center justify-between gap-2 border-t border-line pt-3 text-xs font-semibold text-brand-700 hover:text-brand-800">
+                  <span>Engineering specification</span>
+                  <span class="material-symbols-outlined icon-sm transition-transform group-open:rotate-180" aria-hidden="true">expand_more</span>
+                </summary>
+                <div class="accordion-body mt-2.5 space-y-1.5 text-xs leading-relaxed text-ink-muted">
+                  <p><strong class="text-ink">Web Role:</strong> Model cards, confidence badges, and plain-language rationale views.</p>
+                  <p><strong class="text-ink">Guardrail:</strong> Immutable audit logs for regulated finance and healthcare UIs.</p>
+                </div>
+              </details>
+            </article>
+
+            <!-- 8. Predictive AI & ML Platforms -->
+            <article class="cat-card cat-vision flex min-w-0 flex-col rounded-2xl border border-line bg-white p-6 shadow-card transition-shadow hover:shadow-elevated">
+              <div class="flex items-start justify-between gap-3">
+                <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border border-teal-200 bg-teal-50 text-teal-700">
+                  <span class="material-symbols-outlined icon-md" aria-hidden="true">analytics</span>
+                </span>
+                <span class="rounded-full bg-teal-50 px-2.5 py-1 font-mono text-[11px] font-semibold text-teal-800">Analytics</span>
+              </div>
+              <h3 class="mt-4 font-display text-lg font-bold text-ink">Predictive AI &amp; ML</h3>
+              <p class="mt-2 text-sm leading-relaxed text-ink-secondary">
+                Time-series forecasting, real-time fraud scoring, anomaly detection, and structured tabular analytics platforms.
+              </p>
+              <details class="group mt-auto pt-4">
+                <summary class="flex cursor-pointer items-center justify-between gap-2 border-t border-line pt-3 text-xs font-semibold text-brand-700 hover:text-brand-800">
+                  <span>Engineering specification</span>
+                  <span class="material-symbols-outlined icon-sm transition-transform group-open:rotate-180" aria-hidden="true">expand_more</span>
+                </summary>
+                <div class="accordion-body mt-2.5 space-y-1.5 text-xs leading-relaxed text-ink-muted">
+                  <p><strong class="text-ink">Web Role:</strong> Tabular dashboards, trend alerts, and scenario sliders.</p>
+                  <p><strong class="text-ink">Guardrail:</strong> Drift monitoring and baseline statistical benchmarks.</p>
+                </div>
+              </details>
+            </article>
+
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- =========================================================
+         NOTABLE MODELS, SUITES & ENTERPRISE PLATFORMS
+         ========================================================= -->
+    <section id="platforms" class="border-b border-line bg-white py-16 sm:py-20 lg:py-24">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+
+        <div class="max-w-3xl">
+          <p class="font-mono text-xs font-semibold uppercase tracking-widest text-brand-700">Layer 02 &middot; Ecosystem</p>
+          <h2 class="mt-3 font-display text-3xl font-extrabold tracking-tight text-ink sm:text-4xl">
+            Notable Models, Suites &amp; Enterprise Hubs
+          </h2>
+          <p class="mt-4 text-base leading-relaxed text-ink-secondary">
+            Web architectures routinely orchestrate across frontier model families and managed enterprise platforms depending on reasoning depth, multimodal context, open-weight portability, and compliance controls.
+          </p>
+        </div>
+
+        <!-- 6 Frontier Model Families (Balanced 1 / 2 / 3 Grid) -->
+        <div class="mt-10 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
+
+          <!-- OpenAI -->
+          <article class="flex min-w-0 flex-col rounded-2xl border border-line bg-canvas p-6 transition-colors hover:border-line-strong hover:bg-white">
+            <div class="flex items-center gap-3.5">
+              <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border border-line bg-white text-ink shadow-xs" aria-hidden="true">
+                <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+                  <circle cx="12" cy="12" r="4"/>
+                  <path d="M12 2.75a4.5 4.5 0 0 1 3.9 2.25M20 7.4a4.5 4.5 0 0 1 .1 4.5M20 16.6a4.5 4.5 0 0 1-3.9 2.3M12 21.25a4.5 4.5 0 0 1-3.9-2.25M4 16.6a4.5 4.5 0 0 1-.1-4.5M4 7.4a4.5 4.5 0 0 1 3.9-2.3" stroke-linecap="round"/>
+                </svg>
+              </span>
+              <div class="min-w-0">
+                <h3 class="font-display text-base font-bold text-ink">OpenAI GPT &amp; Reasoning Series</h3>
+                <p class="font-mono text-[11px] font-medium text-ink-muted">General-Purpose &middot; Reasoning</p>
+              </div>
+            </div>
+            <p class="mt-4 text-sm leading-relaxed text-ink-secondary">
+              Versatile general-purpose language models alongside dedicated reasoning series built for complex planning, synthesis, and multi-step technical problems.
+            </p>
+            <div class="mt-auto flex flex-wrap gap-1.5 pt-4">
+              <span class="rounded-full border border-line bg-white px-2.5 py-0.5 text-[11px] font-medium text-ink-secondary">Hosted API</span>
+              <span class="rounded-full border border-line bg-white px-2.5 py-0.5 text-[11px] font-medium text-ink-secondary">Structured Output</span>
+            </div>
+          </article>
+
+          <!-- Anthropic Claude -->
+          <article class="flex min-w-0 flex-col rounded-2xl border border-line bg-canvas p-6 transition-colors hover:border-line-strong hover:bg-white">
+            <div class="flex items-center gap-3.5">
+              <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border border-line bg-white text-ink shadow-xs" aria-hidden="true">
+                <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M5.5 19 10.5 5h3l5 14"/>
+                  <path d="M7.8 13.5h8.4"/>
+                </svg>
+              </span>
+              <div class="min-w-0">
+                <h3 class="font-display text-base font-bold text-ink">Anthropic Claude</h3>
+                <p class="font-mono text-[11px] font-medium text-ink-muted">Assistant &middot; Code Engineering</p>
+              </div>
+            </div>
+            <p class="mt-4 text-sm leading-relaxed text-ink-secondary">
+              Assistant and coding-oriented model family widely chosen for careful instruction following, long-document analysis, and maintainable software engineering.
+            </p>
+            <div class="mt-auto flex flex-wrap gap-1.5 pt-4">
+              <span class="rounded-full border border-line bg-white px-2.5 py-0.5 text-[11px] font-medium text-ink-secondary">Long Context</span>
+              <span class="rounded-full border border-line bg-white px-2.5 py-0.5 text-[11px] font-medium text-ink-secondary">Code Workflows</span>
+            </div>
+          </article>
+
+          <!-- Google Gemini -->
+          <article class="flex min-w-0 flex-col rounded-2xl border border-brand-200 bg-brand-50/45 p-6 transition-colors hover:border-brand-300 hover:bg-brand-50/70">
+            <div class="flex items-center gap-3.5">
+              <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border border-brand-200 bg-white text-brand-700 shadow-xs" aria-hidden="true">
+                <svg class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M12 2.5c.3 4.8 4.7 9.2 9.5 9.5-4.8.3-9.2 4.7-9.5 9.5-.3-4.8-4.7-9.2-9.5-9.5 4.8-.3 9.2-4.7 9.5-9.5Z"/>
+                </svg>
+              </span>
+              <div class="min-w-0">
+                <h3 class="font-display text-base font-bold text-ink">Google Gemini</h3>
+                <p class="font-mono text-[11px] font-medium text-brand-700">Native Multimodal &middot; Ecosystem</p>
+              </div>
+            </div>
+            <p class="mt-4 text-sm leading-relaxed text-ink-secondary">
+              Native multimodal model family engineered across text, imagery, audio, video, and code with tightly integrated Google Cloud and developer ecosystem tooling.
+            </p>
+            <div class="mt-auto flex flex-wrap gap-1.5 pt-4">
+              <span class="rounded-full border border-brand-200 bg-white px-2.5 py-0.5 text-[11px] font-medium text-brand-800">Native Multimodal</span>
+              <span class="rounded-full border border-brand-200 bg-white px-2.5 py-0.5 text-[11px] font-medium text-brand-800">Google Ecosystem</span>
+            </div>
+          </article>
+
+          <!-- Meta Llama -->
+          <article class="flex min-w-0 flex-col rounded-2xl border border-line bg-canvas p-6 transition-colors hover:border-line-strong hover:bg-white">
+            <div class="flex items-center gap-3.5">
+              <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border border-line bg-white text-ink shadow-xs" aria-hidden="true">
+                <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M3.5 14.5c1.5-5 4-7 6-4.5l2.5 3 2.5-3c2-2.5 4.5-.5 6 4.5-1.2 2.4-3.3 2.6-4.8 0L12 9.5 8.3 14.5c-1.5 2.6-3.6 2.4-4.8 0Z"/>
+                </svg>
+              </span>
+              <div class="min-w-0">
+                <h3 class="font-display text-base font-bold text-ink">Meta Llama</h3>
+                <p class="font-mono text-[11px] font-medium text-ink-muted">Open-Weight Foundation</p>
+              </div>
+            </div>
+            <p class="mt-4 text-sm leading-relaxed text-ink-secondary">
+              Widely adopted open-weight model family enabling teams to self-host, fine-tune, quantize, and run private inference on dedicated infrastructure or edge hardware.
+            </p>
+            <div class="mt-auto flex flex-wrap gap-1.5 pt-4">
+              <span class="rounded-full border border-line bg-white px-2.5 py-0.5 text-[11px] font-medium text-ink-secondary">Open Weights</span>
+              <span class="rounded-full border border-line bg-white px-2.5 py-0.5 text-[11px] font-medium text-ink-secondary">Self-Hostable</span>
+            </div>
+          </article>
+
+          <!-- Mistral AI & Cohere -->
+          <article class="flex min-w-0 flex-col rounded-2xl border border-line bg-canvas p-6 transition-colors hover:border-line-strong hover:bg-white">
+            <div class="flex items-center gap-3.5">
+              <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border border-line bg-white text-ink shadow-xs" aria-hidden="true">
+                <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square">
+                  <path d="M4 6h4v4H4V6Zm12 0h4v4h-4V6ZM4 10h16v4H4v-4Zm0 4h4v4H4v-4Zm12 0h4v4h-4v-4Z"/>
+                </svg>
+              </span>
+              <div class="min-w-0">
+                <h3 class="font-display text-base font-bold text-ink">Mistral AI &amp; Cohere</h3>
+                <p class="font-mono text-[11px] font-medium text-ink-muted">Efficiency &middot; Enterprise RAG</p>
+              </div>
+            </div>
+            <p class="mt-4 text-sm leading-relaxed text-ink-secondary">
+              Compact, efficiency-focused models from Mistral alongside enterprise retrieval, embeddings, and citation-ready search models engineered by Cohere.
+            </p>
+            <div class="mt-auto flex flex-wrap gap-1.5 pt-4">
+              <span class="rounded-full border border-line bg-white px-2.5 py-0.5 text-[11px] font-medium text-ink-secondary">Efficient Inference</span>
+              <span class="rounded-full border border-line bg-white px-2.5 py-0.5 text-[11px] font-medium text-ink-secondary">Enterprise RAG</span>
+            </div>
+          </article>
+
+          <!-- xAI Grok -->
+          <article class="flex min-w-0 flex-col rounded-2xl border border-line bg-canvas p-6 transition-colors hover:border-line-strong hover:bg-white">
+            <div class="flex items-center gap-3.5">
+              <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border border-line bg-white text-ink shadow-xs" aria-hidden="true">
+                <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round">
+                  <path d="M5 19 19 5"/>
+                  <path d="M5 5l14 14"/>
+                </svg>
+              </span>
+              <div class="min-w-0">
+                <h3 class="font-display text-base font-bold text-ink">xAI Grok</h3>
+                <p class="font-mono text-[11px] font-medium text-ink-muted">Conversational &middot; Real-Time</p>
+              </div>
+            </div>
+            <p class="mt-4 text-sm leading-relaxed text-ink-secondary">
+              Conversational model suite focused on responsive dialogue and real-time-connected information retrieval for live web awareness and synthesis.
+            </p>
+            <div class="mt-auto flex flex-wrap gap-1.5 pt-4">
+              <span class="rounded-full border border-line bg-white px-2.5 py-0.5 text-[11px] font-medium text-ink-secondary">Live Connected</span>
+              <span class="rounded-full border border-line bg-white px-2.5 py-0.5 text-[11px] font-medium text-ink-secondary">Conversational</span>
+            </div>
+          </article>
+
+        </div>
+
+        <!-- Enterprise Hubs Band -->
+        <div class="mt-8 rounded-2xl border border-line bg-canvas p-6 sm:p-8">
+          <div class="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
+            <div>
+              <p class="font-mono text-xs font-semibold uppercase tracking-widest text-brand-700">Enterprise AI Hubs</p>
+              <h3 class="mt-1 font-display text-xl font-bold text-ink sm:text-2xl">Managed Cloud &amp; Governance Suites</h3>
+            </div>
+            <p class="text-sm text-ink-muted">Centralized security, model catalogs, and deployment tooling.</p>
+          </div>
+
+          <div class="mt-6 grid grid-cols-1 gap-5 lg:grid-cols-3">
+            <div class="flex min-w-0 flex-col rounded-xl border border-line bg-white p-5">
+              <div class="flex items-center gap-3">
+                <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-brand-50 text-brand-700">
+                  <span class="material-symbols-outlined" aria-hidden="true">cloud</span>
+                </span>
+                <h4 class="font-display text-base font-bold text-ink">Microsoft Copilot &amp; Azure AI</h4>
+              </div>
+              <p class="mt-3 text-sm leading-relaxed text-ink-secondary">
+                Enterprise workplace copilots paired with Azure AI infrastructure for model hosting, content safety filters, and identity-aware integration.
+              </p>
+            </div>
+
+            <div class="flex min-w-0 flex-col rounded-xl border border-line bg-white p-5">
+              <div class="flex items-center gap-3">
+                <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-brand-50 text-brand-700">
+                  <span class="material-symbols-outlined" aria-hidden="true">layers</span>
+                </span>
+                <h4 class="font-display text-base font-bold text-ink">Amazon Bedrock</h4>
+              </div>
+              <p class="mt-3 text-sm leading-relaxed text-ink-secondary">
+                Fully managed multi-model API layer on AWS supporting foundation model selection, fine-tuning, knowledge bases, and VPC-isolated security.
+              </p>
+            </div>
+
+            <div class="flex min-w-0 flex-col rounded-xl border border-line bg-white p-5">
+              <div class="flex items-center gap-3">
+                <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-brand-50 text-brand-700">
+                  <span class="material-symbols-outlined" aria-hidden="true">hub</span>
+                </span>
+                <h4 class="font-display text-base font-bold text-ink">IBM watsonx.ai</h4>
+              </div>
+              <p class="mt-3 text-sm leading-relaxed text-ink-secondary">
+                Enterprise AI studio uniting foundation models, classical machine learning workflows, lifecycle governance, and compliance-first deployment.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Responsive Comparison Matrix (Contained Overflow) -->
+        <div class="mt-10 overflow-hidden rounded-2xl border border-line bg-white shadow-card">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-line bg-canvas px-5 py-4">
+            <h3 class="font-display text-base font-bold text-ink">Platform Selection Reference Matrix</h3>
+            <span class="text-xs text-ink-muted">Scroll horizontally on compact screens</span>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full min-w-[680px] border-collapse text-left text-sm">
+              <thead>
+                <tr class="border-b border-line bg-surface-subtle text-xs font-semibold uppercase tracking-wider text-ink-muted">
+                  <th scope="col" class="px-5 py-3.5">Platform / Family</th>
+                  <th scope="col" class="px-5 py-3.5">Access Model</th>
+                  <th scope="col" class="px-5 py-3.5">Primary Focus</th>
+                  <th scope="col" class="px-5 py-3.5">Best Web App Fit</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-line text-ink-secondary">
+                <tr class="hover:bg-canvas">
+                  <td class="px-5 py-3.5 font-semibold text-ink">OpenAI GPT &amp; Reasoning</td>
+                  <td class="px-5 py-3.5">Managed API</td>
+                  <td class="px-5 py-3.5">General &amp; multi-step reasoning</td>
+                  <td class="px-5 py-3.5">Complex planners, writing tools, agents</td>
+                </tr>
+                <tr class="hover:bg-canvas">
+                  <td class="px-5 py-3.5 font-semibold text-ink">Anthropic Claude</td>
+                  <td class="px-5 py-3.5">Managed API &amp; Cloud</td>
+                  <td class="px-5 py-3.5">Assistant &amp; coding reliability</td>
+                  <td class="px-5 py-3.5">Developer tools, document review UIs</td>
+                </tr>
+                <tr class="hover:bg-canvas">
+                  <td class="px-5 py-3.5 font-semibold text-ink">Google Gemini</td>
+                  <td class="px-5 py-3.5">Managed API &amp; Suite</td>
+                  <td class="px-5 py-3.5">Native multimodal ecosystem</td>
+                  <td class="px-5 py-3.5">Cross-media search, video &amp; workspace apps</td>
+                </tr>
+                <tr class="hover:bg-canvas">
+                  <td class="px-5 py-3.5 font-semibold text-ink">Meta Llama</td>
+                  <td class="px-5 py-3.5">Open Weights</td>
+                  <td class="px-5 py-3.5">Portability &amp; fine-tuning</td>
+                  <td class="px-5 py-3.5">Private self-hosted &amp; edge web stacks</td>
+                </tr>
+                <tr class="hover:bg-canvas">
+                  <td class="px-5 py-3.5 font-semibold text-ink">Mistral AI &amp; Cohere</td>
+                  <td class="px-5 py-3.5">API &amp; Open Weights</td>
+                  <td class="px-5 py-3.5">Efficiency &amp; enterprise RAG</td>
+                  <td class="px-5 py-3.5">Low-latency search &amp; citation portals</td>
+                </tr>
+                <tr class="hover:bg-canvas">
+                  <td class="px-5 py-3.5 font-semibold text-ink">xAI Grok</td>
+                  <td class="px-5 py-3.5">Managed Platform</td>
+                  <td class="px-5 py-3.5">Real-time conversational context</td>
+                  <td class="px-5 py-3.5">Live briefing &amp; monitoring interfaces</td>
+                </tr>
+                <tr class="hover:bg-canvas">
+                  <td class="px-5 py-3.5 font-semibold text-ink">Azure AI / Bedrock / watsonx.ai</td>
+                  <td class="px-5 py-3.5">Enterprise Cloud Hub</td>
+                  <td class="px-5 py-3.5">Multi-model governance &amp; IAM</td>
+                  <td class="px-5 py-3.5">Regulated enterprise web applications</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- =========================================================
+         ADJACENT ADVANCED TECHNOLOGIES (Balanced 2 + 3 Bento)
+         ========================================================= -->
+    <section id="adjacent" class="border-b border-line bg-canvas py-16 sm:py-20 lg:py-24">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+
+        <div class="max-w-3xl">
+          <p class="font-mono text-xs font-semibold uppercase tracking-widest text-teal-700">Layer 03 &middot; Physical &amp; Automation</p>
+          <h2 class="mt-3 font-display text-3xl font-extrabold tracking-tight text-ink sm:text-4xl">
+            Adjacent Advanced Technologies
+          </h2>
+          <p class="mt-4 text-base leading-relaxed text-ink-secondary">
+            Modern web interfaces increasingly act as control planes, monitoring consoles, and simulation frontends for physical systems, embedded edge intelligence, and automated back-office workflows.
+          </p>
+        </div>
+
+        <!-- Featured 2-Column Visual Row -->
+        <div class="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-2">
+
+          <!-- Embodied AI & Robotics -->
+          <article class="flex min-w-0 flex-col overflow-hidden rounded-2xl border border-line bg-white shadow-card transition-shadow hover:shadow-elevated">
+            <div class="aspect-[4/3] w-full overflow-hidden border-b border-line bg-surface-subtle">
+              <img
+                src="./assets/images/adjacent-robotics.jpg"
+                alt="Matte-white and brushed stainless-steel precision collaborative robotic arm in a bright modern laboratory"
+                width="1200"
+                height="900"
+                loading="lazy"
+                class="h-full w-full object-cover"
+              >
+            </div>
+            <div class="flex flex-1 flex-col p-6">
+              <div class="flex items-center justify-between gap-3">
+                <span class="inline-flex items-center gap-1.5 rounded-full bg-teal-50 px-3 py-1 font-mono text-[11px] font-semibold text-teal-800">
+                  <span class="material-symbols-outlined icon-sm" aria-hidden="true">precision_manufacturing</span>
+                  Physical AI
+                </span>
+                <span class="font-mono text-xs text-ink-muted">01 / 05</span>
+              </div>
+              <h3 class="mt-4 font-display text-xl font-bold text-ink">Embodied AI &amp; Robotics</h3>
+              <p class="mt-2 text-sm leading-relaxed text-ink-secondary sm:text-base">
+                Vision-language-action (VLA) models guiding collaborative laboratory arms, autonomous warehouse bots, and precision surgical robotics in dynamic physical environments.
+              </p>
+              <p class="mt-auto pt-4 text-xs font-medium text-ink-muted">
+                Web Surface: Fleet telemetry views, safety-override dashboards, and task queues.
+              </p>
+            </div>
+          </article>
+
+          <!-- Digital Twins -->
+          <article class="flex min-w-0 flex-col overflow-hidden rounded-2xl border border-line bg-white shadow-card transition-shadow hover:shadow-elevated">
+            <div class="aspect-[4/3] w-full overflow-hidden border-b border-line bg-surface-subtle">
+              <img
+                src="./assets/images/adjacent-digital-twin.jpg"
+                alt="Minimalist white ceramic architectural scale model of a smart industrial campus and transit grid with delicate blue contour lines depicting digital twin simulation"
+                width="1200"
+                height="900"
+                loading="lazy"
+                class="h-full w-full object-cover"
+              >
+            </div>
+            <div class="flex flex-1 flex-col p-6">
+              <div class="flex items-center justify-between gap-3">
+                <span class="inline-flex items-center gap-1.5 rounded-full bg-teal-50 px-3 py-1 font-mono text-[11px] font-semibold text-teal-800">
+                  <span class="material-symbols-outlined icon-sm" aria-hidden="true">deployed_code</span>
+                  Simulation
+                </span>
+                <span class="font-mono text-xs text-ink-muted">02 / 05</span>
+              </div>
+              <h3 class="mt-4 font-display text-xl font-bold text-ink">Digital Twins</h3>
+              <p class="mt-2 text-sm leading-relaxed text-ink-secondary sm:text-base">
+                Live virtual replicas of factories, energy grids, and global supply chains synchronized with real-world telemetry to run what-if simulations before costly operational changes.
+              </p>
+              <p class="mt-auto pt-4 text-xs font-medium text-ink-muted">
+                Web Surface: Scenario planners, anomaly timelines, and capacity monitors.
+              </p>
+            </div>
+          </article>
+
+        </div>
+
+        <!-- Secondary 3-Column Row (Symmetrical, Zero Orphans) -->
+        <div class="mt-6 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+
+          <!-- Autonomous Driving / ADAS -->
+          <article class="flex min-w-0 flex-col rounded-2xl border border-line bg-white p-6 shadow-card transition-shadow hover:shadow-elevated">
+            <div class="flex items-center justify-between gap-3">
+              <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border border-teal-200 bg-teal-50 text-teal-700">
+                <span class="material-symbols-outlined icon-md" aria-hidden="true">directions_car</span>
+              </span>
+              <span class="font-mono text-xs text-ink-muted">03 / 05</span>
+            </div>
+            <h3 class="mt-4 font-display text-lg font-bold text-ink">Autonomous Driving / ADAS</h3>
+            <p class="mt-2 text-sm leading-relaxed text-ink-secondary">
+              Multi-sensor fusion, spatial perception, and real-time path-planning stacks powering advanced driver assistance and autonomy programs such as Tesla FSD and Autopilot.
+            </p>
+            <p class="mt-auto pt-4 font-mono text-[11px] font-medium text-teal-800">Sensor Fusion &middot; Motion Planning</p>
+          </article>
+
+          <!-- AIoT & Edge AI -->
+          <article class="flex min-w-0 flex-col rounded-2xl border border-line bg-white p-6 shadow-card transition-shadow hover:shadow-elevated">
+            <div class="flex items-center justify-between gap-3">
+              <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border border-teal-200 bg-teal-50 text-teal-700">
+                <span class="material-symbols-outlined icon-md" aria-hidden="true">memory</span>
+              </span>
+              <span class="font-mono text-xs text-ink-muted">04 / 05</span>
+            </div>
+            <h3 class="mt-4 font-display text-lg font-bold text-ink">AIoT &amp; Edge AI</h3>
+            <p class="mt-2 text-sm leading-relaxed text-ink-secondary">
+              Compact small language models (SLMs) and local sensor inference executing directly on edge devices for lower latency, offline continuity, and improved data locality.
+            </p>
+            <p class="mt-auto pt-4 font-mono text-[11px] font-medium text-teal-800">On-Device SLMs &middot; Low Latency</p>
+          </article>
+
+          <!-- RPA -->
+          <article class="flex min-w-0 flex-col rounded-2xl border border-line bg-white p-6 shadow-card transition-shadow hover:shadow-elevated md:col-span-2 lg:col-span-1">
+            <div class="flex items-center justify-between gap-3">
+              <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border border-teal-200 bg-teal-50 text-teal-700">
+                <span class="material-symbols-outlined icon-md" aria-hidden="true">smart_toy</span>
+              </span>
+              <span class="font-mono text-xs text-ink-muted">05 / 05</span>
+            </div>
+            <h3 class="mt-4 font-display text-lg font-bold text-ink">RPA (Robotic Process Automation)</h3>
+            <p class="mt-2 text-sm leading-relaxed text-ink-secondary">
+              Software bots automating repetitive, rule-bound back-office workflows&mdash;such as invoice matching, record migration, and reconciliation&mdash;across legacy enterprise UIs.
+            </p>
+            <p class="mt-auto pt-4 font-mono text-[11px] font-medium text-teal-800">Workflow Bots &middot; Deterministic Rules</p>
+          </article>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- =========================================================
+         THEORETICAL & FUTURE MILESTONES (Dark Editorial Contrast)
+         ========================================================= -->
+    <section id="milestones" class="bg-night-900 py-16 text-slate-200 sm:py-20 lg:py-24">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+
+        <div class="max-w-3xl">
+          <p class="font-mono text-xs font-semibold uppercase tracking-widest text-brand-300">Layer 04 &middot; Theoretical Research</p>
+          <h2 class="mt-3 font-display text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
+            Theoretical &amp; Future Milestones
+          </h2>
+          <p class="mt-4 text-base leading-relaxed text-slate-300">
+            Beyond deployed narrow and multimodal systems, long-horizon AI research discusses two hypothetical capability thresholds. Both remain theoretical concepts&mdash;distinct from today&rsquo;s production software.
+          </p>
+        </div>
+
+        <!-- Monumental Minimalist Architectural Render -->
+        <figure class="mt-10 overflow-hidden rounded-2xl border border-night-700 bg-night-950 p-2 sm:p-3">
+          <div class="aspect-[16/9] max-h-[420px] w-full overflow-hidden rounded-xl bg-night-950">
+            <img
+              src="./assets/images/future-milestones.jpg"
+              alt="Minimalist matte-obsidian and brushed-titanium architectural arches receding toward a crisp ice-blue horizon line on a deep slate background"
+              width="1280"
+              height="720"
+              loading="lazy"
+              class="h-full w-full object-cover"
+            >
+          </div>
+          <figcaption class="px-2 pb-1 pt-3 text-xs text-slate-400">
+            Architectural horizon study contrasting deployed domain systems with hypothetical general intelligence milestones.
+          </figcaption>
+        </figure>
+
+        <!-- AGI & ASI Side-by-Side Definitions -->
+        <div class="mt-8 grid grid-cols-1 gap-6 md:grid-cols-2">
+          <article class="flex min-w-0 flex-col rounded-2xl border border-night-700 bg-night-800 p-6 sm:p-7">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="rounded-full border border-brand-300/30 bg-brand-600/20 px-3 py-1 font-mono text-[11px] font-semibold text-brand-300">Hypothetical</span>
+              <span class="font-mono text-xs text-slate-400">Milestone A</span>
+            </div>
+            <h3 class="mt-4 font-display text-2xl font-bold text-white">AGI &mdash; Artificial General Intelligence</h3>
+            <p class="mt-3 text-sm leading-relaxed text-slate-300 sm:text-base">
+              Theoretical AI capable of broad, flexible, human-level reasoning, transfer learning, and problem solving across unfamiliar domains without task-specific retraining.
+            </p>
+            <div class="mt-auto border-t border-night-700 pt-4 text-xs text-slate-400">
+              Status: Open research benchmark &mdash; not currently deployed in commercial web stacks.
+            </div>
+          </article>
+
+          <article class="flex min-w-0 flex-col rounded-2xl border border-night-700 bg-night-800 p-6 sm:p-7">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="rounded-full border border-slate-500/40 bg-slate-700/40 px-3 py-1 font-mono text-[11px] font-semibold text-slate-200">Speculative</span>
+              <span class="font-mono text-xs text-slate-400">Milestone B</span>
+            </div>
+            <h3 class="mt-4 font-display text-2xl font-bold text-white">ASI &mdash; Artificial Superintelligence</h3>
+            <p class="mt-3 text-sm leading-relaxed text-slate-300 sm:text-base">
+              Hypothetical intelligence far surpassing human cognitive capability across scientific discovery, engineering design, and strategic reasoning, central to long-term AI alignment research.
+            </p>
+            <div class="mt-auto border-t border-night-700 pt-4 text-xs text-slate-400">
+              Status: Philosophical and safety-research horizon &mdash; outside practical engineering timelines.
+            </div>
+          </article>
+        </div>
+
+        <!-- Objective Capability Progression Strip -->
+        <div class="mt-8 grid grid-cols-1 gap-4 md:grid-cols-3">
+          <div class="rounded-xl border border-night-700 bg-night-950/60 p-5">
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-[11px] font-semibold uppercase tracking-wider text-teal-200">Present Reality</span>
+              <span class="h-2 w-2 rounded-full bg-teal-200" aria-hidden="true"></span>
+            </div>
+            <p class="mt-2 font-display text-sm font-bold text-white">Narrow &amp; Multimodal AI</p>
+            <p class="mt-1 text-xs leading-relaxed text-slate-400">Production APIs, XAI, predictive ML, computer vision, and domain-tuned models.</p>
+          </div>
+          <div class="rounded-xl border border-night-700 bg-night-950/60 p-5">
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-[11px] font-semibold uppercase tracking-wider text-brand-300">Active Frontier</span>
+              <span class="h-2 w-2 rounded-full bg-brand-300" aria-hidden="true"></span>
+            </div>
+            <p class="mt-2 font-display text-sm font-bold text-white">Agentic &amp; Embodied Systems</p>
+            <p class="mt-1 text-xs leading-relaxed text-slate-400">Multi-step tool execution, neurosymbolic verification, edge SLMs, and robotics.</p>
+          </div>
+          <div class="rounded-xl border border-night-700 bg-night-950/60 p-5">
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-[11px] font-semibold uppercase tracking-wider text-slate-300">Theoretical</span>
+              <span class="h-2 w-2 rounded-full border border-slate-400" aria-hidden="true"></span>
+            </div>
+            <p class="mt-2 font-display text-sm font-bold text-white">AGI &amp; ASI Concepts</p>
+            <p class="mt-1 text-xs leading-relaxed text-slate-400">Cross-domain general reasoning and long-term alignment frameworks.</p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- =========================================================
+         ARCHITECTURE FAQ (Pure HTML Exclusive <details> Accordion)
+         ========================================================= -->
+    <section id="faq" class="border-b border-line bg-white py-16 sm:py-20 lg:py-24">
+      <div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+
+        <div class="text-center">
+          <p class="font-mono text-xs font-semibold uppercase tracking-widest text-brand-700">Technical Notes</p>
+          <h2 class="mt-3 font-display text-3xl font-extrabold tracking-tight text-ink sm:text-4xl">
+            Architecture &amp; Implementation FAQ
+          </h2>
+          <p class="mx-auto mt-3 max-w-2xl text-base text-ink-secondary">
+            Direct answers on how this landing page achieves clean responsiveness, interactivity, and reliability using only HTML, CSS, and Tailwind CSS v4.
+          </p>
+        </div>
+
+        <div class="mt-10 divide-y divide-line overflow-hidden rounded-2xl border border-line bg-white shadow-card">
+          <details class="group" name="lattice-faq" open>
+            <summary class="flex cursor-pointer items-center justify-between gap-4 px-6 py-5 text-left font-display text-base font-bold text-ink transition-colors hover:bg-canvas">
+              <span>Why build this web layout with compiled Tailwind CSS v4 instead of a CDN script?</span>
+              <span class="material-symbols-outlined shrink-0 text-ink-muted transition-transform group-open:rotate-180 group-open:text-brand-600" aria-hidden="true">expand_more</span>
+            </summary>
+            <div class="accordion-body px-6 pb-5 text-sm leading-relaxed text-ink-secondary">
+              Tailwind v4&rsquo;s official browser runtime loads JavaScript to scan classes on the fly. Compiling <code class="rounded bg-surface-subtle px-1.5 py-0.5 font-mono text-xs text-ink">src/input.css</code> via <code class="rounded bg-surface-subtle px-1.5 py-0.5 font-mono text-xs text-ink">@tailwindcss/cli</code> produces a single minified CSS file with zero runtime JavaScript, instant first paint, full offline compatibility, and strict adherence to an HTML-and-CSS-only architecture.
+            </div>
+          </details>
+
+          <details class="group" name="lattice-faq">
+            <summary class="flex cursor-pointer items-center justify-between gap-4 px-6 py-5 text-left font-display text-base font-bold text-ink transition-colors hover:bg-canvas">
+              <span>How do the tabs, filters, mobile drawer, and accordions work without JavaScript?</span>
+              <span class="material-symbols-outlined shrink-0 text-ink-muted transition-transform group-open:rotate-180 group-open:text-brand-600" aria-hidden="true">expand_more</span>
+            </summary>
+            <div class="accordion-body px-6 pb-5 text-sm leading-relaxed text-ink-secondary">
+              Native HTML and CSS handle every interaction: checkbox state toggles the mobile navigation drawer, radio inputs paired with sibling selectors (<code class="rounded bg-surface-subtle px-1.5 py-0.5 font-mono text-xs text-ink">:checked ~</code>) drive both the 6-phase development inspector and the Core AI category filter, and native <code class="rounded bg-surface-subtle px-1.5 py-0.5 font-mono text-xs text-ink">&lt;details name="..."&gt;</code> elements power the exclusive accordion and expandable card specifications.
+            </div>
+          </details>
+
+          <details class="group" name="lattice-faq">
+            <summary class="flex cursor-pointer items-center justify-between gap-4 px-6 py-5 text-left font-display text-base font-bold text-ink transition-colors hover:bg-canvas">
+              <span>How are overflow issues and background-text clashes prevented across screen sizes?</span>
+              <span class="material-symbols-outlined shrink-0 text-ink-muted transition-transform group-open:rotate-180 group-open:text-brand-600" aria-hidden="true">expand_more</span>
+            </summary>
+            <div class="accordion-body px-6 pb-5 text-sm leading-relaxed text-ink-secondary">
+              Every grid and flex child carries <code class="rounded bg-surface-subtle px-1.5 py-0.5 font-mono text-xs text-ink">min-w-0</code>, root containers use <code class="rounded bg-surface-subtle px-1.5 py-0.5 font-mono text-xs text-ink">overflow-x: clip</code> (preserving sticky header behavior), images lock inside explicit aspect-ratio frames, and wide tabular matrices scroll within their own <code class="rounded bg-surface-subtle px-1.5 py-0.5 font-mono text-xs text-ink">overflow-x-auto</code> container. Every semantic color token pair exceeds WCAG AA contrast (&ge;&nbsp;5.2:1).
+            </div>
+          </details>
+
+          <details class="group" name="lattice-faq">
+            <summary class="flex cursor-pointer items-center justify-between gap-4 px-6 py-5 text-left font-display text-base font-bold text-ink transition-colors hover:bg-canvas">
+              <span>Where do the fonts, icons, and visual assets originate?</span>
+              <span class="material-symbols-outlined shrink-0 text-ink-muted transition-transform group-open:rotate-180 group-open:text-brand-600" aria-hidden="true">expand_more</span>
+            </summary>
+            <div class="accordion-body px-6 pb-5 text-sm leading-relaxed text-ink-secondary">
+              Typography loads Google Fonts (<strong class="text-ink">Plus Jakarta Sans</strong>, <strong class="text-ink">Inter</strong>, and <strong class="text-ink">JetBrains Mono</strong>). Interface icons use <strong class="text-ink">Google Material Symbols Outlined</strong>, self-hosted as a compact 34-icon subset so icons render cleanly both online and offline. Editorial imagery was generated with Google&rsquo;s Gemini image model and stored locally in <code class="rounded bg-surface-subtle px-1.5 py-0.5 font-mono text-xs text-ink">assets/images/</code> for reliable loading without external hotlinks.
+            </div>
+          </details>
+
+          <details class="group" name="lattice-faq">
+            <summary class="flex cursor-pointer items-center justify-between gap-4 px-6 py-5 text-left font-display text-base font-bold text-ink transition-colors hover:bg-canvas">
+              <span>Can this static layout be extended into a production AI web application?</span>
+              <span class="material-symbols-outlined shrink-0 text-ink-muted transition-transform group-open:rotate-180 group-open:text-brand-600" aria-hidden="true">expand_more</span>
+            </summary>
+            <div class="accordion-body px-6 pb-5 text-sm leading-relaxed text-ink-secondary">
+              Yes. Its clean semantic regions, modular CSS design tokens, and responsive card shells transfer directly into server-rendered templates, static site generators, or enterprise API frontends connecting to Google Gemini, OpenAI, Anthropic, Azure AI, Amazon Bedrock, or IBM watsonx.ai.
+            </div>
+          </details>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- =========================================================
+         PROJECT BRIEF PROTOTYPE & AUTHORITATIVE REFERENCES
+         ========================================================= -->
+    <section id="brief" class="bg-canvas py-16 sm:py-20 lg:py-24">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+
+        <div class="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-start">
+
+          <!-- Left Column: Framing & Sources -->
+          <div class="min-w-0 lg:col-span-5">
+            <p class="font-mono text-xs font-semibold uppercase tracking-widest text-brand-700">Project Configurator</p>
+            <h2 class="mt-3 font-display text-3xl font-extrabold tracking-tight text-ink">
+              Tailor Your Next AI Web Project
+            </h2>
+            <p class="mt-4 text-sm leading-relaxed text-ink-secondary sm:text-base">
+              Define whether you are naming and architecting a startup, college project, slide deck, or technical article&mdash;along with the preferred visual direction.
+            </p>
+
+            <!-- Verified Reference Sources -->
+            <div class="mt-8 rounded-2xl border border-line bg-white p-5">
+              <h3 class="text-xs font-semibold uppercase tracking-wider text-ink-muted">Reference Sources</h3>
+              <ul class="mt-3 divide-y divide-line text-sm">
+                <li class="py-2 first:pt-0 last:pb-0">
+                  <a href="https://www.ibm.com/think/topics/artificial-intelligence-types" target="_blank" rel="noopener noreferrer" class="group flex w-full items-start justify-between gap-2 font-medium text-brand-700 hover:text-brand-800 hover:underline">
+                    <span>IBM &mdash; Types of AI Overview</span>
+                    <span class="material-symbols-outlined icon-sm mt-0.5 shrink-0 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden="true">open_in_new</span>
+                  </a>
+                </li>
+                <li class="py-2 first:pt-0 last:pb-0">
+                  <a href="https://www.blueprism.com/resources/blog/types-of-ai/" target="_blank" rel="noopener noreferrer" class="group flex w-full items-start justify-between gap-2 font-medium text-brand-700 hover:text-brand-800 hover:underline">
+                    <span>SS&amp;C Blue Prism &mdash; AI Categories Guide</span>
+                    <span class="material-symbols-outlined icon-sm mt-0.5 shrink-0 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden="true">open_in_new</span>
+                  </a>
+                </li>
+                <li class="py-2 first:pt-0 last:pb-0">
+                  <a href="https://codewave.com/insights/overview-most-advanced-artificial-intelligence-systems/" target="_blank" rel="noopener noreferrer" class="group flex w-full items-start justify-between gap-2 font-medium text-brand-700 hover:text-brand-800 hover:underline">
+                    <span>Codewave &mdash; Advanced AI Systems</span>
+                    <span class="material-symbols-outlined icon-sm mt-0.5 shrink-0 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden="true">open_in_new</span>
+                  </a>
+                </li>
+                <li class="py-2 first:pt-0 last:pb-0">
+                  <a href="https://today.ucsd.edu/story/7-ai-powered-technologies-you-should-know-about" target="_blank" rel="noopener noreferrer" class="group flex w-full items-start justify-between gap-2 font-medium text-brand-700 hover:text-brand-800 hover:underline">
+                    <span>UC San Diego Today &mdash; AI Technologies</span>
+                    <span class="material-symbols-outlined icon-sm mt-0.5 shrink-0 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden="true">open_in_new</span>
+                  </a>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Right Column: Pure HTML/CSS Brief Form UI Prototype -->
+          <div class="min-w-0 lg:col-span-7">
+            <form action="#brief" method="get" class="rounded-2xl border border-line bg-white p-6 shadow-card sm:p-8">
+              <div class="flex flex-wrap items-center justify-between gap-2 border-b border-line pb-4">
+                <h3 class="font-display text-lg font-bold text-ink">Project Brief Template</h3>
+                <span class="rounded-full bg-surface-subtle px-2.5 py-1 font-mono text-[11px] font-medium text-ink-muted">Static UI Prototype</span>
+              </div>
+
+              <div class="mt-5 grid grid-cols-1 gap-5 sm:grid-cols-2">
+                <div class="min-w-0">
+                  <label for="project-name" class="block text-sm font-medium text-ink">Project or Organization Name</label>
+                  <input
+                    id="project-name"
+                    name="project_name"
+                    type="text"
+                    placeholder="e.g., Meridian AI Console"
+                    class="mt-1.5 block h-11 w-full rounded-lg border border-line-strong bg-white px-3.5 text-sm text-ink placeholder:text-ink-muted/70 focus:border-brand-600 focus:outline-none focus:ring-2 focus:ring-brand-600/20"
+                  >
+                </div>
+
+                <div class="min-w-0">
+                  <label for="project-type" class="block text-sm font-medium text-ink">Project Format</label>
+                  <div class="relative mt-1.5">
+                    <select
+                      id="project-type"
+                      name="project_type"
+                      class="custom-select h-11 w-full rounded-lg border border-line-strong bg-white pl-3.5 pr-10 text-sm text-ink focus:border-brand-600 focus:outline-none focus:ring-2 focus:ring-brand-600/20"
+                    >
+                      <option value="startup">Startup Web Application</option>
+                      <option value="college">College / Capstone Project</option>
+                      <option value="deck">Executive Slide Deck Site</option>
+                      <option value="article">Technical Research Article</option>
+                    </select>
+                    <span class="material-symbols-outlined icon-sm pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-ink-muted" aria-hidden="true">expand_more</span>
+                  </div>
+                </div>
+              </div>
+
+              <fieldset class="mt-5">
+                <legend class="block text-sm font-medium text-ink">Visual Direction</legend>
+                <div class="mt-2 grid grid-cols-1 gap-2 min-[360px]:grid-cols-3 sm:gap-2.5">
+                  <label class="cursor-pointer">
+                    <input type="radio" name="vibe" value="sleek" class="sr-only" checked>
+                    <span class="flex min-h-10 items-center justify-center rounded-lg border border-line-strong bg-white px-2.5 py-2 text-sm font-medium text-ink-secondary transition-colors hover:border-ink-muted sm:px-3">Sleek</span>
+                  </label>
+                  <label class="cursor-pointer">
+                    <input type="radio" name="vibe" value="technical" class="sr-only">
+                    <span class="flex min-h-10 items-center justify-center rounded-lg border border-line-strong bg-white px-2.5 py-2 text-sm font-medium text-ink-secondary transition-colors hover:border-ink-muted sm:px-3">Technical</span>
+                  </label>
+                  <label class="cursor-pointer">
+                    <input type="radio" name="vibe" value="editorial" class="sr-only">
+                    <span class="flex min-h-10 items-center justify-center rounded-lg border border-line-strong bg-white px-2.5 py-2 text-sm font-medium text-ink-secondary transition-colors hover:border-ink-muted sm:px-3">Editorial</span>
+                  </label>
+                </div>
+              </fieldset>
+
+              <div class="mt-5">
+                <label for="project-scope" class="block text-sm font-medium text-ink">Primary AI Domains &amp; Goals</label>
+                <textarea
+                  id="project-scope"
+                  name="project_scope"
+                  rows="3"
+                  placeholder="Outline the target AI categories (e.g., Agentic AI, Computer Vision, Digital Twins) and deployment hub."
+                  class="mt-1.5 block w-full resize-y rounded-lg border border-line-strong bg-white px-3.5 py-2.5 text-sm text-ink placeholder:text-ink-muted/70 focus:border-brand-600 focus:outline-none focus:ring-2 focus:ring-brand-600/20"
+                ></textarea>
+              </div>
+
+              <div class="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+                <p class="text-xs leading-relaxed text-ink-muted">
+                  Pure HTML/CSS prototype &mdash; connect a server endpoint to process submissions.
+                </p>
+                <button type="reset" class="inline-flex min-h-11 shrink-0 cursor-pointer items-center justify-center gap-2 rounded-lg border border-line-strong bg-white px-5 py-2.5 text-sm font-semibold text-ink transition-colors hover:border-ink-muted hover:bg-surface-subtle">
+                  <span class="material-symbols-outlined icon-sm text-ink-secondary" aria-hidden="true">close</span>
+                  <span>Clear Draft</span>
+                </button>
+              </div>
+            </form>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =========================================================
+       FOOTER (Dark Slate Anchor)
+       ========================================================= -->
+  <footer class="border-t border-night-700 bg-night-900 text-slate-300">
+    <div class="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-14">
+      <div class="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4">
+
+        <!-- Brand Summary -->
+        <div class="min-w-0 sm:col-span-2 lg:col-span-1">
+          <a href="#overview" class="inline-flex items-center gap-2.5 rounded-lg">
+            <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-white text-ink" aria-hidden="true">
+              <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect x="3.5" y="3.5" width="7" height="7" rx="1.5" fill="#1A56DB"/>
+                <rect x="13.5" y="3.5" width="7" height="7" rx="1.5" stroke="#0F172A" stroke-width="1.75"/>
+                <rect x="3.5" y="13.5" width="7" height="7" rx="1.5" stroke="#0F172A" stroke-width="1.75"/>
+                <rect x="13.5" y="13.5" width="7" height="7" rx="1.5" fill="#0F172A"/>
+              </svg>
+            </span>
+            <span class="font-display text-lg font-extrabold tracking-tight text-white">Lattice</span>
+          </a>
+          <p class="mt-4 max-w-xs text-sm leading-relaxed text-slate-400">
+            Structured mobile-first web architecture showcasing AI development processes, core categories, model platforms, adjacent technologies, and research horizons.
+          </p>
+        </div>
+
+        <!-- Navigation -->
+        <div class="min-w-0">
+          <h3 class="text-xs font-semibold uppercase tracking-wider text-white">Architecture</h3>
+          <ul class="mt-4 space-y-2.5 text-sm">
+            <li><a href="#overview" class="text-slate-400 transition-colors hover:text-white">Overview</a></li>
+            <li><a href="#process" class="text-slate-400 transition-colors hover:text-white">Development Process</a></li>
+            <li><a href="#faq" class="text-slate-400 transition-colors hover:text-white">Technical FAQ</a></li>
+            <li><a href="#brief" class="text-slate-400 transition-colors hover:text-white">Project Brief</a></li>
+          </ul>
+        </div>
+
+        <!-- AI Domains -->
+        <div class="min-w-0">
+          <h3 class="text-xs font-semibold uppercase tracking-wider text-white">AI Taxonomy</h3>
+          <ul class="mt-4 space-y-2.5 text-sm">
+            <li><a href="#core-ai" class="text-slate-400 transition-colors hover:text-white">Core AI Technologies</a></li>
+            <li><a href="#platforms" class="text-slate-400 transition-colors hover:text-white">Models &amp; Enterprise Hubs</a></li>
+            <li><a href="#adjacent" class="text-slate-400 transition-colors hover:text-white">Adjacent Technologies</a></li>
+            <li><a href="#milestones" class="text-slate-400 transition-colors hover:text-white">Future Milestones (AGI/ASI)</a></li>
+          </ul>
+        </div>
+
+        <!-- Technology Stack -->
+        <div class="min-w-0">
+          <h3 class="text-xs font-semibold uppercase tracking-wider text-white">Built With</h3>
+          <ul class="mt-4 space-y-2.5 text-sm text-slate-400">
+            <li class="flex items-center gap-2"><span class="material-symbols-outlined icon-sm text-brand-300" aria-hidden="true">code</span><span>HTML5 &amp; CSS3 (Zero JS)</span></li>
+            <li class="flex items-center gap-2"><span class="material-symbols-outlined icon-sm text-brand-300" aria-hidden="true">grid_view</span><span>Tailwind CSS v4.3</span></li>
+            <li class="flex items-center gap-2"><span class="material-symbols-outlined icon-sm text-brand-300" aria-hidden="true">devices</span><span>Google Fonts &amp; Material Symbols</span></li>
+            <li class="flex items-center gap-2"><span class="material-symbols-outlined icon-sm text-brand-300" aria-hidden="true">auto_awesome</span><span>Google Gemini Studio Visuals</span></li>
+          </ul>
+        </div>
+
+      </div>
+
+      <div class="mt-10 flex flex-col gap-3 border-t border-night-700 pt-6 text-xs text-slate-400 sm:flex-row sm:items-center sm:justify-between">
+        <p>&copy; 2026 Lattice Studio. Structured HTML &amp; Tailwind CSS v4 Layout.</p>
+        <p class="font-mono text-[11px] uppercase tracking-wider">Mobile-First &middot; WCAG AA Contrast &middot; Zero Emojis</p>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
